@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Maya's Golden Society — মায়ার সোনার শহর ও বন্ধুদের আড্ডা</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="confetti-layer" aria-hidden="true"></div>
+  <div id="toast-container" aria-live="polite"></div>
+
+  <div class="game-viewport">
+    <!-- Top Floating HUD -->
+    <header class="hud-bar">
+      <div class="hud-left">
+        <div id="mini-avatar-box" class="mini-avatar-box" title="Maya"></div>
+        <div>
+          <h1 id="hud-title">মায়ার গোল্ডেন সোসাইটি</h1>
+          <div class="hud-subrow">
+            <span id="hud-zone" class="zone-pill">📍 সোনালি পার্ক</span>
+            <span id="hud-companion" class="companion-pill" hidden>👯‍♀️ রাইসা সাথে আছে</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="hud-center">
+        <div class="stat-chip gold-chip">
+          <span>🪙</span>
+          <div>
+            <small data-i18n="goldLabel">সোনা</small>
+            <strong id="hud-gold">300</strong>
+          </div>
+        </div>
+        <div class="stat-chip">
+          <span>✨</span>
+          <div>
+            <small data-i18n="styleLabel">স্টাইল</small>
+            <strong id="hud-style">10</strong>
+          </div>
+        </div>
+        <div class="stat-chip" id="quest-chip">
+          <span>🎯</span>
+          <div>
+            <small data-i18n="questLabel">মিশন</small>
+            <strong id="hud-quest">রাইসার সাথে কথা বলো</strong>
+          </div>
+        </div>
+      </div>
+
+      <div class="hud-right">
+        <button id="btn-wardrobe" class="hud-btn" type="button">👗 <span data-i18n="wardrobeBtn">সাজগোজ</span></button>
+        <button id="btn-diary" class="hud-btn" type="button">📖 <span data-i18n="diaryBtn">ডায়েরি</span></button>
+        <button id="btn-lang" class="hud-btn" type="button">EN / বাংলা</button>
+        <button id="btn-sound" class="hud-btn icon-only" type="button" aria-label="Toggle Sound">🔊</button>
+      </div>
+    </header>
+
+    <!-- Main 2D Explorable Society Canvas -->
+    <main class="world-stage">
+      <canvas id="world-canvas"></canvas>
+
+      <!-- Mini-map / Location Quick Legend -->
+      <div class="map-legend">
+        <span class="legend-item">🏠 মায়ার বাড়ি</span>
+        <span class="legend-item">💛 গোল্ড প্যালেস</span>
+        <span class="legend-item">👗 ফ্যাশন শপ</span>
+        <span class="legend-item">☕ বন্ধুদের ক্যাফে</span>
+        <span class="legend-item">⛲ সোনালি পার্ক</span>
+        <span class="legend-item">🏖️ লেকসাইড</span>
+      </div>
+
+      <!-- Contextual Interaction Prompt -->
+      <button id="interact-pill" class="interact-pill" type="button" hidden>
+        <span class="key-cap">E</span>
+        <span id="interact-label">দোকানে ঢুকো</span>
+      </button>
+
+      <!-- Dialogue Box for Friends & NPCs -->
+      <div id="dialogue-box" class="dialogue-box" hidden>
+        <div class="dialogue-avatar" id="dialogue-avatar">👧🏽</div>
+        <div class="dialogue-body">
+          <div class="dialogue-header">
+            <strong id="dialogue-speaker">রাইসা</strong>
+            <span id="dialogue-role" class="role-badge">বেস্ট ফ্রেন্ড</span>
+          </div>
+          <p id="dialogue-text">হ্যালো মায়া! চলো একসাথে সোসাইটিতে ঘুরি আর শপিং করি!</p>
+          <div id="dialogue-actions" class="dialogue-actions"></div>
+        </div>
+        <button id="btn-close-dialogue" class="close-x" type="button" aria-label="Close">✕</button>
+      </div>
+
+      <!-- Controls Hint & Touch Pad -->
+      <div class="controls-bar">
+        <span id="controls-hint">হাঁটতে WASD / Arrow Keys ব্যবহার করো অথবা ম্যাপে ক্লিক করো • কথা বলতে বা দোকানে ঢুকতে E চাপো</span>
+      </div>
+
+      <div class="dpad" aria-label="Touch Movement Controls">
+        <button class="dpad-btn up" data-dir="up" type="button">▲</button>
+        <button class="dpad-btn left" data-dir="left" type="button">◀</button>
+        <button class="dpad-btn down" data-dir="down" type="button">▼</button>
+        <button class="dpad-btn right" data-dir="right" type="button">▶</button>
+      </div>
+    </main>
+  </div>
+
+  <!-- Shop / Boutique Modal -->
+  <div id="shop-modal" class="modal-backdrop" hidden>
+    <div class="modal-panel wide-modal">
+      <button class="modal-close" data-close="shop-modal" type="button">✕</button>
+      <div class="shop-modal-head">
+        <div>
+          <span id="shop-badge" class="modal-eyebrow">২৪ ক্যারেট লাক্সারি</span>
+          <h2 id="shop-title">💛 মায়ার গোল্ড প্যালেস</h2>
+          <p id="shop-greeting">"স্বাগতম মায়া! আজ তোমার জন্য সেরা সোনার গহনা সাজিয়ে রেখেছি।"</p>
+        </div>
+        <div class="modal-gold-pill">🪙 <strong id="shop-gold-display">300</strong></div>
+      </div>
+
+      <div class="shop-split">
+        <div class="shop-preview-card">
+          <div id="shop-maya-preview" class="shop-maya-preview"></div>
+          <p class="preview-note" data-i18n="liveLookNote">লাইভ লুক প্রিভিউ ✨</p>
+        </div>
+        <div id="shop-items-grid" class="shop-items-grid"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Wardrobe & Gold Vault Modal -->
+  <div id="wardrobe-modal" class="modal-backdrop" hidden>
+    <div class="modal-panel wide-modal">
+      <button class="modal-close" data-close="wardrobe-modal" type="button">✕</button>
+      <div class="shop-modal-head">
+        <div>
+          <span class="modal-eyebrow" data-i18n="wardrobeEyebrow">মায়ার আলমারি ও সোনার ভল্ট</span>
+          <h2 data-i18n="wardrobeTitle">👗 মায়ার সাজগোজ ও সোনার কালেকশন</h2>
+        </div>
+        <div class="modal-gold-pill">✨ <strong id="wardrobe-style-display">10</strong></div>
+      </div>
+
+      <div class="shop-split">
+        <div class="shop-preview-card">
+          <div id="wardrobe-maya-preview" class="shop-maya-preview"></div>
+          <div class="wardrobe-stats">
+            <span id="wardrobe-owned-count">১টি আইটেম কেনা আছে</span>
+          </div>
+        </div>
+        <div id="wardrobe-items-grid" class="shop-items-grid"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Maya's Diary Modal -->
+  <div id="diary-modal" class="modal-backdrop" hidden>
+    <div class="modal-panel wide-modal">
+      <button class="modal-close" data-close="diary-modal" type="button">✕</button>
+      <div class="shop-modal-head">
+        <div>
+          <span class="modal-eyebrow" data-i18n="diaryEyebrow">মায়ার ডায়েরি</span>
+          <h2 data-i18n="diaryTitle">📖 সোসাইটির স্মৃতি, ছবি ও ব্যাজ</h2>
+        </div>
+        <button id="btn-reset-game" class="ghost-btn danger" type="button" data-i18n="resetBtn">নতুন করে শুরু</button>
+      </div>
+
+      <h3 class="subhead" data-i18n="badgesTitle">অর্জন করা ব্যাজ 🏆</h3>
+      <div id="diary-badges-grid" class="badges-grid"></div>
+
+      <h3 class="subhead" data-i18n="photosTitle">তোলা ছবি ও স্মৃতির পাতা 📸</h3>
+      <div id="diary-photos-grid" class="diary-photos-grid"></div>
+    </div>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="audio.js"></script>
+  <script src="avatar.js"></script>
+  <script src="world.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
