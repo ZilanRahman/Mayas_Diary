@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Maya's Golden Society — মায়ার সোনার শহর ও বন্ধুদের আড্ডা</title>
+  <title>Maya's Golden Society 3D — মায়ার ৩ডি সোনার শহর ও বন্ধুদের আড্ডা</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -52,6 +52,7 @@
       </div>
 
       <div class="hud-right">
+        <button id="btn-cam" class="hud-btn" type="button" title="Switch Camera View">🎥 <span data-i18n="camBtn">ভিউ</span></button>
         <button id="btn-wardrobe" class="hud-btn" type="button">👗 <span data-i18n="wardrobeBtn">সাজগোজ</span></button>
         <button id="btn-diary" class="hud-btn" type="button">📖 <span data-i18n="diaryBtn">ডায়েরি</span></button>
         <button id="btn-lang" class="hud-btn" type="button">EN / বাংলা</button>
@@ -95,7 +96,7 @@
 
       <!-- Controls Hint & Touch Pad -->
       <div class="controls-bar">
-        <span id="controls-hint">হাঁটতে WASD / Arrow Keys ব্যবহার করো অথবা ম্যাপে ক্লিক করো • কথা বলতে বা দোকানে ঢুকতে E চাপো</span>
+        <span id="controls-hint">হাঁটতে WASD / Arrow Keys বা ক্লিক করো • ক্যামেরা ঘোরাতে ড্র্যাগ ও জুম করো • E চেপে কথা বলো বা দোকানে ঢুকো</span>
       </div>
 
       <div class="dpad" aria-label="Touch Movement Controls">
@@ -174,10 +175,11 @@
     </div>
   </div>
 
+  <script src="https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js"></script>
   <script src="data.js"></script>
   <script src="audio.js"></script>
   <script src="avatar.js"></script>
-  <script src="world.js"></script>
+  <script src="world3d.js"></script>
   <script src="app.js"></script>
 </body>
 </html>

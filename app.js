@@ -526,6 +526,15 @@
     document.getElementById("interact-pill").addEventListener("click", () => handleInteract(activePrompt));
     document.getElementById("btn-close-dialogue").addEventListener("click", closeDialogue);
 
+    document.getElementById("btn-cam").addEventListener("click", () => {
+      if (window.MayaWorld.cycleCamera) {
+        const modeIdx = window.MayaWorld.cycleCamera();
+        const namesBn = ["নরমাল ৩ডি ভিউ", "ওয়াইড সিটি ভিউ", "হিরো ক্লোজ-আপ ভিউ ✨"];
+        const namesEn = ["Normal 3D View", "Wide City View", "Hero Close-Up ✨"];
+        showToast(`🎥 ${state.lang === "bn" ? namesBn[modeIdx] : namesEn[modeIdx]}`);
+      }
+    });
+
     document.getElementById("btn-wardrobe").addEventListener("click", () => {
       window.MayaWorld.setPaused(true);
       renderWardrobe();

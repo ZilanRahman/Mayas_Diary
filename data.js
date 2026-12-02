@@ -4,10 +4,11 @@ window.MAYA_DATA = {
 
   i18n: {
     bn: {
-      hudTitle: "মায়ার গোল্ডেন সোসাইটি",
+      hudTitle: "মায়ার ৩ডি গোল্ডেন সোসাইটি",
       goldLabel: "সোনা",
       styleLabel: "স্টাইল",
       questLabel: "মিশন",
+      camBtn: "ভিউ",
       wardrobeBtn: "সাজগোজ",
       diaryBtn: "ডায়েরি",
       liveLookNote: "লাইভ লুক প্রিভিউ ✨",
@@ -18,13 +19,14 @@ window.MAYA_DATA = {
       resetBtn: "নতুন করে শুরু",
       badgesTitle: "অর্জন করা ব্যাজ 🏆",
       photosTitle: "তোলা ছবি ও স্মৃতির পাতা 📸",
-      controlsHint: "হাঁটতে WASD / Arrow Keys ব্যবহার করো অথবা ম্যাপে ক্লিক করো • কথা বলতে বা দোকানে ঢুকতে E চাপো"
+      controlsHint: "হাঁটতে WASD / Arrow Keys বা ক্লিক করো • ক্যামেরা ঘোরাতে ড্র্যাগ ও জুম করো • E চেপে কথা বলো বা দোকানে ঢুকো"
     },
     en: {
-      hudTitle: "Maya's Golden Society",
+      hudTitle: "Maya's 3D Golden Society",
       goldLabel: "Gold",
       styleLabel: "Style",
       questLabel: "Mission",
+      camBtn: "View",
       wardrobeBtn: "Wardrobe",
       diaryBtn: "Diary",
       liveLookNote: "Live Look Preview ✨",
@@ -35,7 +37,7 @@ window.MAYA_DATA = {
       resetBtn: "Reset Game",
       badgesTitle: "Earned Badges 🏆",
       photosTitle: "Saved Memory Photos 📸",
-      controlsHint: "Walk with WASD / Arrow Keys or Click on map • Press E to talk or enter shops"
+      controlsHint: "Walk with WASD / Arrow Keys or Click ground • Drag to orbit 3D camera • Press E to talk or enter shops"
     }
   },
 

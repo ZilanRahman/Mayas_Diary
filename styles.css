@@ -185,10 +185,11 @@ button:disabled {
 /* World Stage */
 .world-stage {
   position: relative;
-  flex: 1;
+  flex: 1 1 auto;
+  min-height: 0;
   width: 100%;
   overflow: hidden;
-  background: #86efac;
+  background: #6ee7b7;
 }
 
 #world-canvas {
