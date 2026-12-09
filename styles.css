@@ -178,6 +178,13 @@ button:disabled {
   background: #fff5fa;
 }
 
+.hud-btn.riding {
+  background: linear-gradient(135deg, #ec4899, #f59e0b);
+  border-color: transparent;
+  color: #fff;
+  box-shadow: 0 4px 14px rgba(236, 72, 153, 0.35);
+}
+
 .hud-btn.icon-only {
   padding: 7px 11px;
 }

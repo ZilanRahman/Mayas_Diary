@@ -8,6 +8,7 @@ window.MAYA_DATA = {
       goldLabel: "সোনা",
       styleLabel: "স্টাইল",
       questLabel: "মিশন",
+      cycleBtn: "সাইকেল",
       camBtn: "ভিউ",
       wardrobeBtn: "সাজগোজ",
       diaryBtn: "ডায়েরি",
@@ -19,13 +20,14 @@ window.MAYA_DATA = {
       resetBtn: "নতুন করে শুরু",
       badgesTitle: "অর্জন করা ব্যাজ 🏆",
       photosTitle: "তোলা ছবি ও স্মৃতির পাতা 📸",
-      controlsHint: "হাঁটতে WASD / Arrow Keys বা ক্লিক করো • ক্যামেরা ঘোরাতে ড্র্যাগ ও জুম করো • E চেপে কথা বলো বা দোকানে ঢুকো"
+      controlsHint: "হাঁটতে WASD / Arrow Keys বা ক্লিক করো • সাইকেল চালাতে B চাপো • ক্যামেরা ঘোরাতে ড্র্যাগ ও জুম করো • E চেপে কথা বলো বা দোকানে ঢুকো"
     },
     en: {
       hudTitle: "Maya's 3D Golden Society",
       goldLabel: "Gold",
       styleLabel: "Style",
       questLabel: "Mission",
+      cycleBtn: "Cycle",
       camBtn: "View",
       wardrobeBtn: "Wardrobe",
       diaryBtn: "Diary",
@@ -37,7 +39,7 @@ window.MAYA_DATA = {
       resetBtn: "Reset Game",
       badgesTitle: "Earned Badges 🏆",
       photosTitle: "Saved Memory Photos 📸",
-      controlsHint: "Walk with WASD / Arrow Keys or Click ground • Drag to orbit 3D camera • Press E to talk or enter shops"
+      controlsHint: "Walk with WASD / Arrow Keys or Click ground • Press B to ride bicycle • Drag to orbit 3D camera • Press E to talk or enter shops"
     }
   },
 

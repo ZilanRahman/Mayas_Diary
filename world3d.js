@@ -51,9 +51,23 @@ window.MayaWorld = (() => {
     baseSpeed: 240,
     rotY: 0,
     walking: false,
+    onCycle: false,
     stepPhase: 0,
     rig: null,
     lastLookSig: ""
+  };
+
+  // Maya's Pink & Gold 3D Bicycle
+  const cycle = {
+    x: 635,
+    y: 515,
+    rotY: 0.4,
+    wheelAngle: 0,
+    mesh: null,
+    frontWheel: null,
+    rearWheel: null,
+    crank: null,
+    labelSprite: null
   };
 
   const friendStates = {};
@@ -353,6 +367,135 @@ window.MayaWorld = (() => {
       labelSprite,
       extras
     };
+  }
+
+  function createCycleMesh(lang) {
+    const root = new THREE.Group();
+    const frameMat = new THREE.MeshStandardMaterial({ color: 0xf472b6, roughness: 0.35, metalness: 0.15 });
+    const goldMat = new THREE.MeshStandardMaterial({
+      color: 0xfde047,
+      emissive: 0xf59e0b,
+      emissiveIntensity: 0.4,
+      metalness: 0.35,
+      roughness: 0.25
+    });
+    const tireMat = new THREE.MeshStandardMaterial({ color: 0x33222b, roughness: 0.85 });
+    const rimMat = new THREE.MeshStandardMaterial({ color: 0xfef3c7, roughness: 0.3, metalness: 0.4 });
+    const seatMat = new THREE.MeshStandardMaterial({ color: 0x9d174d, roughness: 0.5 });
+
+    // Ground shadow
+    const shadow = new THREE.Mesh(
+      new THREE.CircleGeometry(1.15, 20),
+      new THREE.MeshBasicMaterial({ color: 0x2b1d26, transparent: true, opacity: 0.2 })
+    );
+    shadow.rotation.x = -Math.PI / 2;
+    shadow.scale.set(0.65, 1.35, 1);
+    shadow.position.y = 0.06;
+    root.add(shadow);
+
+    function makeWheel(zPos) {
+      const wheelPivot = new THREE.Group();
+      wheelPivot.position.set(0, 0.5, zPos);
+
+      const tire = new THREE.Mesh(new THREE.TorusGeometry(0.46, 0.075, 10, 24), tireMat);
+      tire.rotation.y = Math.PI / 2;
+      tire.castShadow = true;
+      wheelPivot.add(tire);
+
+      const rim = new THREE.Mesh(new THREE.TorusGeometry(0.38, 0.028, 8, 20), rimMat);
+      rim.rotation.y = Math.PI / 2;
+      wheelPivot.add(rim);
+
+      const hub = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.08, 0.16, 10), goldMat);
+      hub.rotation.z = Math.PI / 2;
+      wheelPivot.add(hub);
+
+      const spokeGeo = new THREE.CylinderGeometry(0.015, 0.015, 0.78, 6);
+      for (let i = 0; i < 4; i++) {
+        const sp = new THREE.Mesh(spokeGeo, goldMat);
+        sp.rotation.x = (Math.PI / 4) * i;
+        wheelPivot.add(sp);
+      }
+      return wheelPivot;
+    }
+
+    const rearWheel = makeWheel(-0.82);
+    const frontWheel = makeWheel(0.82);
+    root.add(rearWheel, frontWheel);
+
+    function addTube(p1, p2, radius = 0.055, mat = frameMat) {
+      const v1 = new THREE.Vector3(...p1);
+      const v2 = new THREE.Vector3(...p2);
+      const len = v1.distanceTo(v2);
+      const mesh = new THREE.Mesh(new THREE.CylinderGeometry(radius, radius, len, 8), mat);
+      mesh.position.copy(v1).add(v2).multiplyScalar(0.5);
+      mesh.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), v2.clone().sub(v1).normalize());
+      mesh.castShadow = true;
+      root.add(mesh);
+    }
+
+    // Frame tubes (+Z is forward)
+    addTube([0, 0.5, -0.82], [0, 0.54, -0.04], 0.045); // chainstay
+    addTube([0, 0.5, -0.82], [0, 1.12, -0.28], 0.045); // seatstay
+    addTube([0, 0.54, -0.04], [0, 1.24, -0.34], 0.055); // seat tube
+    addTube([0, 0.54, -0.04], [0, 1.08, 0.56], 0.055);  // down tube
+    addTube([0, 1.05, -0.24], [0, 1.08, 0.56], 0.05);  // top/step-through tube
+    addTube([0, 1.44, 0.44], [0, 0.5, 0.82], 0.05);    // front fork + head tube
+
+    // Saddle
+    const seat = new THREE.Mesh(new THREE.BoxGeometry(0.28, 0.1, 0.38), seatMat);
+    seat.position.set(0, 1.28, -0.36);
+    seat.castShadow = true;
+    root.add(seat);
+
+    // Golden Handlebars + Pink Grips + Bell
+    addTube([-0.34, 1.44, 0.42], [0.34, 1.44, 0.42], 0.038, goldMat);
+    const gripL = new THREE.Mesh(new THREE.CylinderGeometry(0.052, 0.052, 0.16, 8), frameMat);
+    gripL.rotation.z = Math.PI / 2;
+    gripL.position.set(-0.34, 1.44, 0.42);
+    const gripR = gripL.clone();
+    gripR.position.x = 0.34;
+    const bell = new THREE.Mesh(new THREE.SphereGeometry(0.065, 10, 8), goldMat);
+    bell.position.set(0.2, 1.5, 0.43);
+    root.add(gripL, gripR, bell);
+
+    // Front Basket with Flowers & Gold Sparkle
+    const basket = new THREE.Mesh(new THREE.BoxGeometry(0.46, 0.28, 0.32), goldMat);
+    basket.position.set(0, 1.18, 0.72);
+    basket.castShadow = true;
+    root.add(basket);
+    const fl1 = new THREE.Mesh(new THREE.SphereGeometry(0.08, 8, 8), frameMat);
+    fl1.position.set(-0.1, 1.35, 0.72);
+    const fl2 = new THREE.Mesh(new THREE.SphereGeometry(0.075, 8, 8), new THREE.MeshBasicMaterial({ color: 0xfef08a }));
+    fl2.position.set(0.1, 1.35, 0.72);
+    root.add(fl1, fl2);
+
+    // Crank & Pedals
+    const crank = new THREE.Group();
+    crank.position.set(0, 0.54, -0.04);
+    const gear = new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.16, 0.04, 12), goldMat);
+    gear.rotation.z = Math.PI / 2;
+    crank.add(gear);
+    const pedGeo = new THREE.BoxGeometry(0.16, 0.04, 0.1);
+    const pedL = new THREE.Mesh(pedGeo, frameMat);
+    pedL.position.set(-0.18, 0.12, 0.08);
+    const pedR = new THREE.Mesh(pedGeo, frameMat);
+    pedR.position.set(0.18, -0.12, -0.08);
+    crank.add(pedL, pedR);
+    root.add(crank);
+
+    // Parked label sprite
+    const labelSprite = createSpriteLabel(
+      lang === "bn" ? "🚲 মায়ার সাইকেল" : "🚲 Maya's Cycle",
+      3.1,
+      0.68,
+      "rgba(255,245,250,0.95)",
+      "#ec4899"
+    );
+    labelSprite.position.set(0, 2.25, 0);
+    root.add(labelSprite);
+
+    return { root, frontWheel, rearWheel, crank, labelSprite };
   }
 
   function buildEnvironment() {
@@ -733,6 +876,14 @@ window.MayaWorld = (() => {
       fs.rig.labelSprite.material.map.dispose();
       fs.rig.labelSprite.material.map = makeLabelTexture(`${prefix}${f.name[lang]}`, "rgba(255,255,255,0.92)", "#f59e0b");
     });
+    if (cycle.labelSprite) {
+      cycle.labelSprite.material.map.dispose();
+      cycle.labelSprite.material.map = makeLabelTexture(
+        lang === "bn" ? "🚲 মায়ার সাইকেল" : "🚲 Maya's Cycle",
+        "rgba(255,245,250,0.95)",
+        "#ec4899"
+      );
+    }
   }
 
   function collidesWithWorld(nx, ny) {
@@ -807,6 +958,10 @@ window.MayaWorld = (() => {
       if (k === "s" || e.key === "ArrowDown") { keys.down = true; clickTarget = null; }
       if (k === "a" || e.key === "ArrowLeft") { keys.left = true; clickTarget = null; }
       if (k === "d" || e.key === "ArrowRight") { keys.right = true; clickTarget = null; }
+      if (k === "b") {
+        e.preventDefault();
+        toggleCycle();
+      }
       if ((k === "e" || e.key === " ") && currentPrompt) {
         e.preventDefault();
         if (callbacks.onInteract) callbacks.onInteract(currentPrompt);
@@ -916,19 +1071,56 @@ window.MayaWorld = (() => {
       }
     }
 
-    const speed = maya.baseSpeed * (speedBoostTimer > 0 ? 1.38 : 1);
+    const speed = maya.baseSpeed * (maya.onCycle ? 1.75 : 1) * (speedBoostTimer > 0 ? 1.38 : 1);
     maya.walking = !paused && (vx !== 0 || vy !== 0);
     if (maya.walking) {
-      maya.stepPhase += dt * 11;
+      maya.stepPhase += dt * (maya.onCycle ? 13 : 11);
       moveEntity(maya, vx * speed * dt, vy * speed * dt);
       const desiredRot = Math.atan2(vx, vy);
       maya.rotY = lerpAngle(maya.rotY, desiredRot, Math.min(1, dt * 12));
     }
 
-    // Sync Maya 3D transform
+    // Sync Maya & Cycle 3D transforms
     maya.rig.root.position.set(to3DX(maya.x), 0, to3DZ(maya.y));
     maya.rig.root.rotation.y = maya.rotY;
-    animateRig(maya.rig, maya.walking, maya.stepPhase);
+
+    if (maya.onCycle && cycle.mesh) {
+      cycle.x = maya.x;
+      cycle.y = maya.y;
+      cycle.rotY = maya.rotY;
+      cycle.mesh.root.position.set(to3DX(maya.x), 0, to3DZ(maya.y));
+      cycle.mesh.root.rotation.y = maya.rotY;
+
+      maya.rig.body.position.z = -0.22;
+      maya.rig.body.position.y = 0.72 + (maya.walking ? Math.abs(Math.sin(maya.stepPhase)) * 0.04 : 0);
+      maya.rig.leftArmPivot.rotation.x = -0.9;
+      maya.rig.rightArmPivot.rotation.x = -0.9;
+      const pedal = maya.walking ? Math.sin(maya.stepPhase) * 0.45 : 0;
+      maya.rig.leftLegPivot.rotation.x = -0.65 + pedal;
+      maya.rig.rightLegPivot.rotation.x = -0.65 - pedal;
+
+      if (maya.walking) {
+        cycle.wheelAngle += dt * 9.5;
+        cycle.frontWheel.rotation.x = cycle.wheelAngle;
+        cycle.rearWheel.rotation.x = cycle.wheelAngle;
+        cycle.crank.rotation.x = cycle.wheelAngle * 0.7;
+        if (Math.random() < 0.25) {
+          addSparkles(
+            maya.x - Math.sin(maya.rotY) * 14,
+            maya.y - Math.cos(maya.rotY) * 14,
+            0xf472b6,
+            1
+          );
+        }
+      }
+    } else {
+      maya.rig.body.position.z = 0;
+      animateRig(maya.rig, maya.walking, maya.stepPhase);
+      if (cycle.mesh) {
+        cycle.mesh.root.position.set(to3DX(cycle.x), 0, to3DZ(cycle.y));
+        cycle.mesh.root.rotation.y = cycle.rotY;
+      }
+    }
 
     // Target ring
     if (clickTarget) {
@@ -1101,6 +1293,9 @@ window.MayaWorld = (() => {
         best = { kind: "photo", data: ps };
       }
     }
+    if (!maya.onCycle && Math.hypot(maya.x - cycle.x, maya.y - cycle.y) < 52 && bestDist > 42) {
+      best = { kind: "cycle" };
+    }
     currentPrompt = best;
     if (callbacks.onPromptChange) callbacks.onPromptChange(currentPrompt);
   }
@@ -1138,6 +1333,14 @@ window.MayaWorld = (() => {
       labelText: lastLang === "bn" ? "👑 মায়া" : "👑 Maya"
     });
     scene.add(maya.rig.root);
+
+    // Build Maya's Pink & Gold 3D Bicycle
+    cycle.mesh = createCycleMesh(lastLang);
+    cycle.frontWheel = cycle.mesh.frontWheel;
+    cycle.rearWheel = cycle.mesh.rearWheel;
+    cycle.crank = cycle.mesh.crank;
+    cycle.labelSprite = cycle.mesh.labelSprite;
+    scene.add(cycle.mesh.root);
 
     // Build 3D Friends
     D.friends.forEach((f) => {
@@ -1198,5 +1401,27 @@ window.MayaWorld = (() => {
     return camModeIdx;
   }
 
-  return { init, setDir, setPaused, boostSpeed, cycleCamera };
+  function toggleCycle(forceState) {
+    const next = typeof forceState === "boolean" ? forceState : !maya.onCycle;
+    if (next === maya.onCycle) return maya.onCycle;
+    maya.onCycle = next;
+    if (maya.onCycle) {
+      cycle.x = maya.x;
+      cycle.y = maya.y;
+      cycle.rotY = maya.rotY;
+      if (cycle.labelSprite) cycle.labelSprite.visible = false;
+      window.MayaAudio.bell();
+      addSparkles(maya.x, maya.y, 0xec4899, 12);
+    } else {
+      cycle.x = maya.x;
+      cycle.y = maya.y;
+      cycle.rotY = maya.rotY;
+      if (cycle.labelSprite) cycle.labelSprite.visible = true;
+      maya.rig.body.position.z = 0;
+    }
+    if (callbacks.onCycleChange) callbacks.onCycleChange(maya.onCycle);
+    return maya.onCycle;
+  }
+
+  return { init, setDir, setPaused, boostSpeed, cycleCamera, toggleCycle, isOnCycle: () => maya.onCycle };
 })();

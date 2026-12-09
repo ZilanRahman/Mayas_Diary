@@ -169,6 +169,8 @@
       label.textContent = state.lang === "bn"
         ? `${t(activePrompt.data.name)}-এ ছবি তোলো 📸`
         : `Snap Photo at ${t(activePrompt.data.name)} 📸`;
+    } else if (activePrompt.kind === "cycle") {
+      label.textContent = state.lang === "bn" ? "সাইকেলে চড়ো 🚲" : "Ride Bicycle 🚲";
     }
   }
 
@@ -505,6 +507,9 @@
   function handleInteract(prompt) {
     if (!prompt) return;
     if (prompt.kind === "building") {
+      if (window.MayaWorld.isOnCycle && window.MayaWorld.isOnCycle()) {
+        window.MayaWorld.toggleCycle(false);
+      }
       if (prompt.data.type === "wardrobe") {
         window.MayaWorld.setPaused(true);
         renderWardrobe();
@@ -519,12 +524,20 @@
       if (!state.completedQuests.includes("mimi")) {
         completeFriendQuest("mimi");
       }
+    } else if (prompt.kind === "cycle") {
+      window.MayaWorld.toggleCycle(true);
     }
   }
 
   function bindUiEvents() {
     document.getElementById("interact-pill").addEventListener("click", () => handleInteract(activePrompt));
     document.getElementById("btn-close-dialogue").addEventListener("click", closeDialogue);
+
+    document.getElementById("btn-cycle").addEventListener("click", () => {
+      if (window.MayaWorld.toggleCycle) {
+        window.MayaWorld.toggleCycle();
+      }
+    });
 
     document.getElementById("btn-cam").addEventListener("click", () => {
       if (window.MayaWorld.cycleCamera) {
@@ -561,6 +574,7 @@
       applyLanguage();
       renderHud();
       renderPrompt();
+      updateCycleButton(window.MayaWorld.isOnCycle && window.MayaWorld.isOnCycle());
     });
 
     document.getElementById("btn-sound").addEventListener("click", (e) => {
@@ -595,6 +609,18 @@
     });
   }
 
+  function updateCycleButton(riding) {
+    const btn = document.getElementById("btn-cycle");
+    if (!btn) return;
+    btn.classList.toggle("riding", riding);
+    const span = btn.querySelector("span");
+    if (span) {
+      span.textContent = riding
+        ? (state.lang === "bn" ? "নামো" : "Park")
+        : D.i18n[state.lang].cycleBtn;
+    }
+  }
+
   function init() {
     applyLanguage();
     renderHud();
@@ -611,6 +637,14 @@
       },
       onInteract(prompt) {
         handleInteract(prompt);
+      },
+      onCycleChange(riding) {
+        updateCycleButton(riding);
+        showToast(
+          riding
+            ? (state.lang === "bn" ? "🚲 ট্রিং-ট্রিং! মায়া সাইকেলে উঠেছে!" : "🚲 Ring-ring! Maya hopped on her cycle!")
+            : (state.lang === "bn" ? "🚲 সাইকেল পার্ক করা হয়েছে" : "🚲 Bicycle parked")
+        );
       },
       onCollectGold(amount, kind) {
         state.gold += amount;
