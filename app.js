@@ -329,7 +329,9 @@
 
     const grid = document.getElementById("shop-items-grid");
     grid.innerHTML = "";
-    const list = D.items.filter((it) => shop.categories.includes(it.category));
+    const list = shop.itemIds
+      ? D.items.filter((it) => shop.itemIds.includes(it.id))
+      : D.items.filter((it) => shop.categories.includes(it.category));
 
     list.forEach((item) => {
       const owned = !item.consumable && state.owned.includes(item.id);
@@ -401,6 +403,9 @@
       }
       if ((item.category === "outfit" || item.category === "bag" || item.category === "glasses") && !state.completedQuests.includes("tasnia")) {
         completeFriendQuest("tasnia");
+      }
+      if (currentShopId === "royal_shop" && !state.completedQuests.includes("zara")) {
+        completeFriendQuest("zara");
       }
     } else {
       if (state.equipped[item.slot] === item.id) {

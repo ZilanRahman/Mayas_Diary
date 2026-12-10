@@ -90,10 +90,16 @@ window.MayaAvatar = (() => {
         <!-- Neck -->
         <rect x="102" y="106" width="16" height="20" rx="6" fill="#f3c1a0" />
 
-        <!-- Gold Necklace / Rani Haar -->
+        <!-- Gold Necklace / Rani Haar / Diamond Choker -->
         ${necklaceId === "necklace_gold" ? `
           <path d="M96 122 Q110 135 124 122" stroke="url(#goldGrad)" stroke-width="3.5" fill="none" />
           <circle cx="110" cy="130" r="4" fill="url(#goldGrad)" stroke="#92400e" stroke-width="0.8"/>
+        ` : ""}
+        ${necklaceId === "gold_choker" ? `
+          <path d="M97 119 Q110 126 123 119" stroke="url(#goldGrad)" stroke-width="4.5" fill="none" />
+          <circle cx="104" cy="122" r="2.2" fill="#e0f2fe" />
+          <circle cx="110" cy="123" r="2.8" fill="#e0f2fe" stroke="#0284c7" stroke-width="0.6" />
+          <circle cx="116" cy="122" r="2.2" fill="#e0f2fe" />
         ` : ""}
         ${necklaceId === "rani_haar" ? `
           <path d="M94 120 Q110 134 126 120" stroke="url(#goldGrad)" stroke-width="3" fill="none" />

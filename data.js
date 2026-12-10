@@ -1,6 +1,6 @@
 window.MAYA_DATA = {
-  worldWidth: 1600,
-  worldHeight: 1080,
+  worldWidth: 2600,
+  worldHeight: 1750,
 
   i18n: {
     bn: {
@@ -44,24 +44,25 @@ window.MAYA_DATA = {
   },
 
   zones: [
-    { id: "park", x1: 520, y1: 300, x2: 1080, y2: 720, name: { bn: "⛲ সোনালি পার্ক", en: "⛲ Golden Park" } },
-    { id: "home", x1: 0, y1: 0, x2: 520, y2: 460, name: { bn: "🏡 মায়ার বাড়ি", en: "🏡 Maya's Villa" } },
-    { id: "gold_street", x1: 520, y1: 0, x2: 1120, y2: 320, name: { bn: "💛 গোল্ড স্ট্রিট", en: "💛 Gold Street" } },
-    { id: "fashion_street", x1: 1080, y1: 0, x2: 1600, y2: 460, name: { bn: "🛍️ ফ্যাশন শপ এলাকা", en: "🛍️ Boutique Plaza" } },
-    { id: "cafe_zone", x1: 0, y1: 460, x2: 520, y2: 1080, name: { bn: "☕ বন্ধুদের ক্যাফে", en: "☕ Friends Café" } },
-    { id: "lakeside", x1: 520, y1: 720, x2: 1600, y2: 1080, name: { bn: "🏖️ সানসেট লেকসাইড", en: "🏖️ Sunset Lakeside" } }
+    { id: "park", x1: 820, y1: 560, x2: 1780, y2: 1200, name: { bn: "⛲ গ্র্যান্ড সোনালি পার্ক", en: "⛲ Grand Golden Park" } },
+    { id: "home", x1: 0, y1: 0, x2: 820, y2: 640, name: { bn: "🏡 মায়ার বাড়ি ও রোজ গার্ডেন", en: "🏡 Maya's Villa & Garden" } },
+    { id: "gold_street", x1: 820, y1: 0, x2: 1780, y2: 560, name: { bn: "💛 গোল্ড স্ট্রিট", en: "💛 Gold Street" } },
+    { id: "fashion_street", x1: 1780, y1: 0, x2: 2600, y2: 640, name: { bn: "👗 সাকুরা বুটিক এলাকা", en: "👗 Boutique Plaza" } },
+    { id: "cafe_zone", x1: 0, y1: 640, x2: 820, y2: 1320, name: { bn: "☕ বন্ধুদের ক্যাফে কর্নার", en: "☕ Friends Café Corner" } },
+    { id: "mall_sakura", x1: 1780, y1: 640, x2: 2600, y2: 1320, name: { bn: "💎 রয়েল মল ও চেরি গার্ডেন", en: "💎 Royal Mall & Sakura Park" } },
+    { id: "lakeside", x1: 0, y1: 1320, x2: 2600, y2: 1750, name: { bn: "🏖️ বিশাল সানসেট লেকসাইড", en: "🏖️ Grand Sunset Lakeside" } }
   ],
 
   buildings: [
     {
       id: "maya_house",
       type: "wardrobe",
-      x: 110,
-      y: 110,
-      w: 220,
-      h: 160,
-      doorX: 220,
-      doorY: 280,
+      x: 240,
+      y: 140,
+      w: 240,
+      h: 170,
+      doorX: 360,
+      doorY: 325,
       roofColor: "#ec4899",
       wallColor: "#fff1f2",
       trimColor: "#f59e0b",
@@ -73,12 +74,12 @@ window.MAYA_DATA = {
       id: "gold_palace",
       type: "shop",
       shopId: "gold_shop",
-      x: 680,
-      y: 80,
-      w: 250,
-      h: 165,
-      doorX: 805,
-      doorY: 255,
+      x: 1170,
+      y: 120,
+      w: 260,
+      h: 175,
+      doorX: 1300,
+      doorY: 310,
       roofColor: "#d97706",
       wallColor: "#fffbeb",
       trimColor: "#fbbf24",
@@ -90,12 +91,12 @@ window.MAYA_DATA = {
       id: "fashion_boutique",
       type: "shop",
       shopId: "fashion_shop",
-      x: 1180,
-      y: 110,
-      w: 245,
-      h: 165,
-      doorX: 1302,
-      doorY: 285,
+      x: 2050,
+      y: 135,
+      w: 250,
+      h: 170,
+      doorX: 2175,
+      doorY: 320,
       roofColor: "#8b5cf6",
       wallColor: "#faf5ff",
       trimColor: "#f472b6",
@@ -107,37 +108,62 @@ window.MAYA_DATA = {
       id: "friends_cafe",
       type: "shop",
       shopId: "cafe_shop",
-      x: 130,
-      y: 590,
-      w: 230,
-      h: 160,
-      doorX: 245,
-      doorY: 760,
+      x: 230,
+      y: 740,
+      w: 240,
+      h: 170,
+      doorX: 350,
+      doorY: 925,
       roofColor: "#0ea5e9",
       wallColor: "#f0f9ff",
       trimColor: "#fb923c",
       icon: "☕",
       name: { bn: "হ্যাপি ফ্রেন্ডস ক্যাফে", en: "Happy Friends Café" },
       actionText: { bn: "ক্যাফে ও চশমা শপে ঢুকো", en: "Enter Café & Shades" }
+    },
+    {
+      id: "royal_mall",
+      type: "shop",
+      shopId: "royal_shop",
+      x: 2050,
+      y: 690,
+      w: 270,
+      h: 180,
+      doorX: 2185,
+      doorY: 885,
+      roofColor: "#be185d",
+      wallColor: "#fff1f2",
+      trimColor: "#fbbf24",
+      icon: "💎",
+      name: { bn: "রয়েল লাক্সারি মল", en: "Royal Luxury Mall" },
+      actionText: { bn: "রয়েল মলে ঢুকো", en: "Enter Royal Mall" }
     }
   ],
 
   photoSpots: [
     {
       id: "fountain_spot",
-      x: 800,
-      y: 515,
+      x: 1300,
+      y: 945,
       icon: "⛲",
-      name: { bn: "সোনালি ফোয়ারা", en: "Golden Fountain" },
-      note: { bn: "সোনালি ফোয়ারার সামনে বন্ধুদের সাথে দারুণ সময়!", en: "Sparkling afternoon by the Golden Fountain!" }
+      name: { bn: "গ্র্যান্ড সোনালি ফোয়ারা", en: "Grand Golden Fountain" },
+      note: { bn: "বিশাল সোনালি ফোয়ারার সামনে দারুণ বিকেল!", en: "Sparkling afternoon by the Grand Golden Fountain!" }
+    },
+    {
+      id: "sakura_spot",
+      x: 1920,
+      y: 1080,
+      icon: "🌸",
+      name: { bn: "চেরি ব্লসম গার্ডেন", en: "Cherry Blossom Garden" },
+      note: { bn: "গোলাপি চেরি ফুলের নিচে মিষ্টি স্মৃতি!", en: "Dreamy photos under pink cherry blossoms!" }
     },
     {
       id: "lake_pier",
-      x: 1160,
-      y: 865,
+      x: 1300,
+      y: 1410,
       icon: "🏖️",
-      name: { bn: "লেকসাইড পিয়ার", en: "Lakeside Pier" },
-      note: { bn: "লেকের ধারে মিষ্টি বাতাস আর গোল্ডেন সানসেট!", en: "Breezy golden sunset walk on the Lakeside Pier!" }
+      name: { bn: "গ্র্যান্ড লেকসাইড পিয়ার", en: "Grand Lakeside Pier" },
+      note: { bn: "বিশাল লেকের ধারে সাইকেল রাইড ও সানসেট!", en: "Breezy golden sunset & cycle ride by the Lake!" }
     }
   ],
 
@@ -168,6 +194,15 @@ window.MAYA_DATA = {
         en: "\"Grab a latte and check out our cute travel sunglasses & treats!\""
       },
       categories: ["glasses", "treat"]
+    },
+    royal_shop: {
+      badge: { bn: "এক্সক্লুসিভ ভিআইপি শোরুম", en: "Exclusive VIP Showroom" },
+      title: { bn: "💎 রয়েল লাক্সারি মল", en: "💎 Royal Luxury Mall" },
+      greeting: {
+        bn: "\"রয়েল মলে স্বাগতম মায়া! এখানে আছে স্পেশাল প্রিন্সেস গাউন ও ২৪ ক্যারেট রাজকীয় কালেকশন!\"",
+        en: "\"Welcome to Royal Mall, Maya! Explore our exclusive VIP gowns & 24K treasures!\""
+      },
+      itemIds: ["outfit_royal", "rani_haar", "tiara_gold", "bag_gold_clutch", "outfit_emerald", "gold_choker"]
     }
   },
 
@@ -225,6 +260,19 @@ window.MAYA_DATA = {
       name: { bn: "গোল্ডেন প্রিন্সেস গাউন", en: "Golden Princess Gown" },
       desc: { bn: "সোনালি ঝলমলে রাজকীয় গাউন!", en: "Shimmering golden ballgown made for Maya!" }
     },
+    {
+      id: "outfit_emerald",
+      category: "outfit",
+      slot: "outfit",
+      emoji: "🦚",
+      price: 420,
+      style: 38,
+      rarity: "VIP Silk",
+      color: "#059669",
+      accent: "#fde047",
+      name: { bn: "এমেরাল্ড গোল্ড গাউন", en: "Emerald Gold Silk Gown" },
+      desc: { bn: "সবুজ ও সোনার পাড়ের এলিগ্যান্ট গাউন।", en: "Rich emerald silk gown with 24K gold trim." }
+    },
 
     // 24K Gold Jewelry
     {
@@ -259,6 +307,17 @@ window.MAYA_DATA = {
       rarity: "24K Gold",
       name: { bn: "২৪ ক্যারেট সোনার হার", en: "24K Gold Necklace" },
       desc: { bn: "লকেটসহ ঝকঝকে সোনার নেকলেস।", en: "Radiant 24K gold pendant necklace." }
+    },
+    {
+      id: "gold_choker",
+      category: "jewelry",
+      slot: "necklace",
+      emoji: "💎",
+      price: 340,
+      style: 32,
+      rarity: "24K VIP",
+      name: { bn: "হীরা-সোনার চোকার হার", en: "Diamond Gold Choker" },
+      desc: { bn: "হীরা বসানো রাজকীয় সোনার চোকার!", en: "Sparkling diamond-studded 24K gold choker!" }
     },
     {
       id: "rani_haar",
@@ -363,22 +422,22 @@ window.MAYA_DATA = {
       avatarEmoji: "👧🏽",
       dressColor: "#0ea5e9",
       hairColor: "#2c1921",
-      homeX: 740,
-      homeY: 560,
+      homeX: 1180,
+      homeY: 940,
       questReward: 140,
       greetings: {
         bn: [
-          "হ্যালো মায়া! পার্কের চারপাশে সোনার কয়েন চিকচিক করছে, চলো কুড়িয়ে নিই!",
+          "হ্যালো মায়া! বড় পার্কের চারপাশে সোনার কয়েন চিকচিক করছে, চলো সাইকেলে ঘুরে কুড়িয়ে নিই!",
           "আজকে তো তোমাকে একদম পরী লাগছে! চলো গোল্ড প্যালেস ঘুরে আসি!"
         ],
         en: [
-          "Hey Maya! Gold coins are sparkling around the park—let's grab them!",
-          "You look gorgeous today! Let's walk over to the Gold Palace!"
+          "Hey Maya! Gold coins are sparkling all across the Grand Park—let's grab them!",
+          "You look gorgeous today! Let's ride over to the Gold Palace!"
         ]
       },
       questText: {
-        bn: "পার্কের পাশে পড়ে থাকা সোনার কয়েন কুড়িয়ে নাও! (+১৪০ 🪙 বোনাস)",
-        en: "Collect sparkling coins in the Society! (+140 🪙 Bonus)"
+        bn: "পার্কের পাশে পড়ে থাকা ৫টি সোনার কয়েন কুড়িয়ে নাও! (+১৪০ 🪙 বোনাস)",
+        en: "Collect 5 sparkling coins in the Society! (+140 🪙 Bonus)"
       }
     },
     {
@@ -388,8 +447,8 @@ window.MAYA_DATA = {
       avatarEmoji: "👩🏽",
       dressColor: "#f59e0b",
       hairColor: "#3f2018",
-      homeX: 900,
-      homeY: 285,
+      homeX: 1410,
+      homeY: 345,
       questReward: 180,
       greetings: {
         bn: [
@@ -413,21 +472,21 @@ window.MAYA_DATA = {
       avatarEmoji: "👱🏽‍♀️",
       dressColor: "#a855f7",
       hairColor: "#4a2511",
-      homeX: 1210,
-      homeY: 325,
+      homeX: 2050,
+      homeY: 365,
       questReward: 160,
       greetings: {
         bn: [
           "শপিং টাইম মায়া! সাকুরা বুটিকের নতুন ড্রেস আর ব্যাগ দারুণ!",
-          "আমার সাথে শপিং করলে মন এমনিতেই ভালো হয়ে যায়!"
+          "দক্ষিণে রয়েল লাক্সারি মলও ঘুরে এসো, দারুণ কালেকশন!"
         ],
         en: [
           "Shopping time Maya! Sakura Boutique has gorgeous new dresses & bags!",
-          "Walking around the shops with you is the best!"
+          "Have you visited Royal Luxury Mall down East Boulevard?"
         ]
       },
       questText: {
-        bn: "ফ্যাশন বুটিক বা ক্যাফে থেকে যেকোনো জিনিস শপিং করো! (+১৬০ 🪙)",
+        bn: "ফ্যাশন বুটিক বা রয়েল মল থেকে যেকোনো জিনিস শপিং করো! (+১৬০ 🪙)",
         en: "Buy any outfit, bag, or shades from the boutiques! (+160 🪙)"
       }
     },
@@ -438,22 +497,47 @@ window.MAYA_DATA = {
       avatarEmoji: "🧑🏽‍🦱",
       dressColor: "#10b981",
       hairColor: "#1f1419",
-      homeX: 390,
-      homeY: 790,
+      homeX: 480,
+      homeY: 960,
       questReward: 150,
       greetings: {
         bn: [
           "লেকসাইড বা ফোয়ারার সামনে চলো না—একসাথে দারুণ একটা ছবি তুলি!",
-          "হ্যাপি ফ্রেন্ডস ক্যাফের ক্যারামেল লাতে খেয়েছো? খেলে দৌড়ে ঘুরতে পারবে!"
+          "হ্যাপি ফ্রেন্ডস ক্যাফের ক্যারামেল লাতে খেয়েছো? খেলে স্পিড বেড়ে যাবে!"
         ],
         en: [
-          "Let's head to the Fountain or Lakeside Pier and snap a photo together!",
+          "Let's head to the Fountain, Cherry Garden, or Lakeside Pier and snap a photo!",
           "Have you tried the Golden Caramel Latte at the Café?"
         ]
       },
       questText: {
-        bn: "ফোয়ারা বা লেকসাইড পিয়ারে গিয়ে ডায়েরির জন্য একটি ছবি তোলো! (+১৫০ 🪙)",
-        en: "Snap a Diary Photo at the Fountain or Lakeside Pier! (+150 🪙)"
+        bn: "ফোয়ারা, চেরি গার্ডেন বা লেকসাইডে গিয়ে ডায়েরির জন্য ছবি তোলো! (+১৫০ 🪙)",
+        en: "Snap a Diary Photo at any Photo Spot! (+150 🪙)"
+      }
+    },
+    {
+      id: "zara",
+      name: { bn: "জারা", en: "Zara" },
+      role: { bn: "ভিআইপি স্টাইলিস্ট", en: "VIP Stylist" },
+      avatarEmoji: "👩🏻‍🎤",
+      dressColor: "#ec4899",
+      hairColor: "#4c1d95",
+      homeX: 2040,
+      homeY: 940,
+      questReward: 220,
+      greetings: {
+        bn: [
+          "হাই মায়া! নতুন রয়েল লাক্সারি মল আর চেরি ব্লসম গার্ডেন কেমন লাগছে?",
+          "তোমার গোলাপি সাইকেলে করে পুরো সোসাইটি ঘুরতে দারুণ লাগে তাই না?"
+        ],
+        en: [
+          "Hey Maya! Loving the new Royal Luxury Mall and Cherry Blossom Garden?",
+          "Cruising this big society on your pink cycle looks so fun!"
+        ]
+      },
+      questText: {
+        bn: "রয়েল লাক্সারি মল থেকে কোনো ভিআইপি আইটেম কিনো! (+২২০ 🪙)",
+        en: "Shop any VIP item from Royal Luxury Mall! (+220 🪙)"
       }
     }
   ],

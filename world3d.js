@@ -46,9 +46,9 @@ window.MayaWorld = (() => {
 
   // Maya entity (in 2D coordinates for clean shared collision/zone logic, synced to 3D!)
   const maya = {
-    x: 690,
-    y: 520,
-    baseSpeed: 240,
+    x: 1150,
+    y: 890,
+    baseSpeed: 230,
     rotY: 0,
     walking: false,
     onCycle: false,
@@ -59,8 +59,8 @@ window.MayaWorld = (() => {
 
   // Maya's Pink & Gold 3D Bicycle
   const cycle = {
-    x: 635,
-    y: 515,
+    x: 1095,
+    y: 895,
     rotY: 0.4,
     wheelAngle: 0,
     mesh: null,
@@ -501,20 +501,20 @@ window.MayaWorld = (() => {
   function buildEnvironment() {
     // Sky & Fog
     scene.background = new THREE.Color(0xffe9f2);
-    scene.fog = new THREE.Fog(0xffe9f2, 75, 195);
+    scene.fog = new THREE.Fog(0xffe9f2, 95, 255);
 
     // Lights
     const hemi = new THREE.HemisphereLight(0xfff8e7, 0x4ade80, 0.62);
     scene.add(hemi);
 
     const sun = new THREE.DirectionalLight(0xfff1cc, 0.85);
-    sun.position.set(42, 68, 36);
+    sun.position.set(55, 85, 45);
     sun.castShadow = true;
     sun.shadow.mapSize.width = 2048;
     sun.shadow.mapSize.height = 2048;
     sun.shadow.camera.near = 10;
-    sun.shadow.camera.far = 180;
-    const d = 82;
+    sun.shadow.camera.far = 260;
+    const d = 140;
     sun.shadow.camera.left = -d;
     sun.shadow.camera.right = d;
     sun.shadow.camera.top = d;
@@ -523,7 +523,7 @@ window.MayaWorld = (() => {
 
     // Base Lush Grass Plane
     const grass = new THREE.Mesh(
-      new THREE.PlaneGeometry(HALF_W * 2 + 40, HALF_H * 2 + 40),
+      new THREE.PlaneGeometry(HALF_W * 2 + 50, HALF_H * 2 + 50),
       new THREE.MeshStandardMaterial({ color: 0x6ee7b7, roughness: 0.95 })
     );
     grass.rotation.x = -Math.PI / 2;
@@ -540,26 +540,27 @@ window.MayaWorld = (() => {
       mesh.receiveShadow = true;
       scene.add(mesh);
     };
-    addRoad(210, 275, 1160, 74); // Top Avenue
-    addRoad(210, 275, 76, 560);  // Left Avenue
-    addRoad(765, 275, 76, 590);  // Center Boulevard
-    addRoad(1265, 275, 76, 590); // East Boulevard
-    addRoad(210, 770, 1130, 68); // Lakeside Road
+    addRoad(260, 340, 2000, 82);  // North Grand Avenue
+    addRoad(260, 1210, 2000, 82); // South Lakeside Boulevard
+    addRoad(320, 340, 84, 952);   // West Avenue
+    addRoad(1258, 340, 84, 952);  // Center Boulevard
+    addRoad(2145, 340, 84, 952);  // East Mall Boulevard
+    addRoad(320, 840, 1909, 70);  // Cross-Park Promenade
 
-    // Central Golden Park Plaza
+    // Grand Central Golden Park Plaza
     const plaza = new THREE.Mesh(
-      new THREE.BoxGeometry(36, 0.12, 24),
+      new THREE.BoxGeometry(54, 0.12, 36),
       new THREE.MeshStandardMaterial({ color: 0xfff7ed, roughness: 0.8 })
     );
-    plaza.position.set(to3DX(800), 0.04, to3DZ(515));
+    plaza.position.set(to3DX(1300), 0.04, to3DZ(875));
     plaza.receiveShadow = true;
     scene.add(plaza);
 
     // 3D Central Golden Fountain
     const fGroup = new THREE.Group();
-    fGroup.position.set(to3DX(800), 0, to3DZ(515));
+    fGroup.position.set(to3DX(1300), 0, to3DZ(875));
     const poolRim = new THREE.Mesh(
-      new THREE.TorusGeometry(4.5, 0.45, 12, 32),
+      new THREE.TorusGeometry(4.8, 0.48, 12, 32),
       new THREE.MeshStandardMaterial({ color: 0xfde047, emissive: 0xd97706, emissiveIntensity: 0.35, metalness: 0.35, roughness: 0.28 })
     );
     poolRim.rotation.x = Math.PI / 2;
@@ -568,73 +569,75 @@ window.MayaWorld = (() => {
     fGroup.add(poolRim);
 
     const poolWater = new THREE.Mesh(
-      new THREE.CylinderGeometry(4.3, 4.3, 0.45, 28),
+      new THREE.CylinderGeometry(4.6, 4.6, 0.45, 28),
       new THREE.MeshStandardMaterial({ color: 0x7dd3fc, roughness: 0.15, metalness: 0.1 })
     );
     poolWater.position.y = 0.25;
     fGroup.add(poolWater);
 
     const pillar = new THREE.Mesh(
-      new THREE.CylinderGeometry(0.55, 0.95, 2.2, 14),
+      new THREE.CylinderGeometry(0.6, 1.0, 2.3, 14),
       new THREE.MeshStandardMaterial({ color: 0xfde68a, metalness: 0.6, roughness: 0.3 })
     );
-    pillar.position.y = 1.2;
+    pillar.position.y = 1.25;
     pillar.castShadow = true;
     fGroup.add(pillar);
 
     fountainOrb = new THREE.Mesh(
-      new THREE.OctahedronGeometry(0.75),
-      new THREE.MeshStandardMaterial({ color: 0xfbbf24, emissive: 0xd97706, emissiveIntensity: 0.35, metalness: 0.85, roughness: 0.15 })
+      new THREE.OctahedronGeometry(0.8),
+      new THREE.MeshStandardMaterial({ color: 0xfbbf24, emissive: 0xd97706, emissiveIntensity: 0.35, metalness: 0.4, roughness: 0.2 })
     );
-    fountainOrb.position.y = 2.9;
+    fountainOrb.position.y = 3.0;
     fGroup.add(fountainOrb);
     scene.add(fGroup);
 
     // Fountain animated droplets
     const dropMat = new THREE.MeshBasicMaterial({ color: 0xe0f2fe });
     const dropGeo = new THREE.SphereGeometry(0.13, 6, 6);
-    for (let i = 0; i < 18; i++) {
+    for (let i = 0; i < 20; i++) {
       const m = new THREE.Mesh(dropGeo, dropMat);
       scene.add(m);
       waterDrops.push({
         mesh: m,
-        angle: (Math.PI * 2 * i) / 18,
+        angle: (Math.PI * 2 * i) / 20,
         phase: Math.random()
       });
     }
 
-    // Sunset Sandy Beach & 3D Lake
+    // Grand Sunset Sandy Beach & 3D Lake across the Southern Coast
     const beach = new THREE.Mesh(
-      new THREE.BoxGeometry(98, 0.09, 25.5),
+      new THREE.BoxGeometry(265, 0.09, 24),
       new THREE.MeshStandardMaterial({ color: 0xfde68a, roughness: 0.9 })
     );
-    beach.position.set(to3DX(1110), 0.02, to3DZ(952));
+    beach.position.set(to3DX(1300), 0.02, to3DZ(1435));
     beach.receiveShadow = true;
     scene.add(beach);
 
     lakeMesh = new THREE.Mesh(
-      new THREE.BoxGeometry(92, 0.14, 19),
+      new THREE.BoxGeometry(265, 0.14, 30),
       new THREE.MeshStandardMaterial({ color: 0x38bdf8, roughness: 0.18, metalness: 0.15 })
     );
-    lakeMesh.position.set(to3DX(1140), 0.05, to3DZ(990));
+    lakeMesh.position.set(to3DX(1300), 0.05, to3DZ(1615));
     scene.add(lakeMesh);
 
-    // Wooden Pier
+    // Two Wooden Piers
     const woodMat = new THREE.MeshStandardMaterial({ color: 0xb45309, roughness: 0.8 });
-    const pier = new THREE.Mesh(new THREE.BoxGeometry(9, 0.35, 11.5), woodMat);
-    pier.position.set(to3DX(1160), 0.22, to3DZ(888));
-    pier.castShadow = true;
-    pier.receiveShadow = true;
-    scene.add(pier);
+    [1300, 2185].forEach((pierX) => {
+      const pier = new THREE.Mesh(new THREE.BoxGeometry(10, 0.35, 18), woodMat);
+      pier.position.set(to3DX(pierX), 0.22, to3DZ(1475));
+      pier.castShadow = true;
+      pier.receiveShadow = true;
+      scene.add(pier);
 
-    for (const px of [-4.1, 4.1]) {
-      for (const pz of [-5, 0, 5]) {
-        const post = new THREE.Mesh(new THREE.CylinderGeometry(0.24, 0.24, 1.3, 8), woodMat);
-        post.position.set(pier.position.x + px, 0.6, pier.position.z + pz);
-        post.castShadow = true;
-        scene.add(post);
+      for (const px of [-4.5, 4.5]) {
+        for (const pz of [-7, 0, 7]) {
+          const post = new THREE.Mesh(new THREE.CylinderGeometry(0.24, 0.24, 1.3, 8), woodMat);
+          post.position.set(pier.position.x + px, 0.6, pier.position.z + pz);
+          post.castShadow = true;
+          scene.add(post);
+        }
       }
-    }
+    });
 
     // Photo Spot Glowing Rings
     D.photoSpots.forEach((ps) => {
@@ -643,11 +646,11 @@ window.MayaWorld = (() => {
         new THREE.MeshBasicMaterial({ color: 0xec4899 })
       );
       ring.rotation.x = Math.PI / 2;
-      ring.position.set(to3DX(ps.x), 0.16, to3DZ(ps.y + 42));
+      ring.position.set(to3DX(ps.x), 0.16, to3DZ(ps.y));
       scene.add(ring);
 
       const camIcon = createSpriteLabel("📸 Photo Spot", 3.5, 0.78, "rgba(255,240,247,0.92)", "#ec4899");
-      camIcon.position.set(to3DX(ps.x), 2.1, to3DZ(ps.y + 42));
+      camIcon.position.set(to3DX(ps.x), 2.1, to3DZ(ps.y));
       scene.add(camIcon);
     });
 
@@ -689,15 +692,23 @@ window.MayaWorld = (() => {
       roof.castShadow = true;
       grp.add(roof);
 
-      // Extra Gold Dome on Gold Palace
+      // Extra Gold Dome on Gold Palace or Diamond Gem on Royal Mall
       if (b.id === "gold_palace") {
         const dome = new THREE.Mesh(
           new THREE.SphereGeometry(3.4, 20, 14, 0, Math.PI * 2, 0, Math.PI / 2),
-          new THREE.MeshStandardMaterial({ color: 0xfbbf24, metalness: 0.85, roughness: 0.2 })
+          new THREE.MeshStandardMaterial({ color: 0xfde047, emissive: 0xd97706, emissiveIntensity: 0.35, metalness: 0.4, roughness: 0.2 })
         );
         dome.position.y = wallH + 1.3;
         dome.castShadow = true;
         grp.add(dome);
+      } else if (b.id === "royal_mall") {
+        const gem = new THREE.Mesh(
+          new THREE.OctahedronGeometry(2.3),
+          new THREE.MeshStandardMaterial({ color: 0x38bdf8, emissive: 0x0284c7, emissiveIntensity: 0.45, metalness: 0.3, roughness: 0.15 })
+        );
+        gem.position.y = wallH + 3.0;
+        gem.castShadow = true;
+        grp.add(gem);
       }
 
       // Windows on front (+Z)
@@ -737,42 +748,50 @@ window.MayaWorld = (() => {
 
       // Floating 3D Signboard
       const sign = createSpriteLabel(`${b.icon} ${b.name[lastLang]}`, 10.5, 2.3, "rgba(255,255,255,0.96)", b.trimColor);
-      sign.position.set(0, wallH + (b.id === "gold_palace" ? 5.8 : 3.2), 0);
+      sign.position.set(0, wallH + (b.id === "gold_palace" || b.id === "royal_mall" ? 6.0 : 3.2), 0);
       grp.add(sign);
       buildingSignSprites.push({ b, sprite: sign });
 
       scene.add(grp);
     });
 
-    // Trees
+    // Trees (Lush Green + Pink Sakura Cherry Blossoms!)
     const treePositions = [
-      [430, 140], [450, 320], [560, 440], [1040, 420], [1030, 620],
-      [560, 630], [1480, 380], [1490, 560], [450, 820], [600, 820],
-      [1380, 740], [100, 380], [95, 860]
+      [140, 180, false], [560, 180, false], [650, 480, false], [880, 560, false], [920, 1080, false],
+      [1680, 560, false], [1690, 1080, false], [170, 560, false], [140, 1060, false], [640, 1100, false],
+      [820, 220, false], [1760, 220, false], [2430, 220, false], [2440, 560, false], [2450, 1080, false],
+      [620, 1360, false], [1900, 1360, false],
+      // Pink Cherry Blossom Garden
+      [1830, 990, true], [2020, 1010, true], [1840, 1140, true], [2010, 1150, true]
     ];
     const trunkMat = new THREE.MeshStandardMaterial({ color: 0x78350f, roughness: 0.9 });
     const leafMat1 = new THREE.MeshStandardMaterial({ color: 0x22c55e, roughness: 0.8 });
     const leafMat2 = new THREE.MeshStandardMaterial({ color: 0x4ade80, roughness: 0.8 });
-    treePositions.forEach(([tx, ty]) => {
+    const sakuraMat1 = new THREE.MeshStandardMaterial({ color: 0xf472b6, roughness: 0.75 });
+    const sakuraMat2 = new THREE.MeshStandardMaterial({ color: 0xfbcfe8, roughness: 0.75 });
+    treePositions.forEach(([tx, ty, isSakura]) => {
       const tGrp = new THREE.Group();
       tGrp.position.set(to3DX(tx), 0, to3DZ(ty));
       const trunk = new THREE.Mesh(new THREE.CylinderGeometry(0.45, 0.65, 2.8, 10), trunkMat);
       trunk.position.y = 1.4;
       trunk.castShadow = true;
-      const crown1 = new THREE.Mesh(new THREE.SphereGeometry(2.3, 14, 12), leafMat1);
+      const crown1 = new THREE.Mesh(new THREE.SphereGeometry(2.3, 14, 12), isSakura ? sakuraMat1 : leafMat1);
       crown1.position.y = 3.8;
       crown1.castShadow = true;
-      const crown2 = new THREE.Mesh(new THREE.SphereGeometry(1.65, 12, 10), leafMat2);
+      const crown2 = new THREE.Mesh(new THREE.SphereGeometry(1.65, 12, 10), isSakura ? sakuraMat2 : leafMat2);
       crown2.position.set(0.5, 5.1, 0.3);
       crown2.castShadow = true;
       tGrp.add(trunk, crown1, crown2);
       scene.add(tGrp);
     });
 
-    // Lamps along Central Park
+    // Lamps along Grand Central Park & Boulevards
     const lampMat = new THREE.MeshStandardMaterial({ color: 0x334155, metalness: 0.6 });
     const bulbMat = new THREE.MeshStandardMaterial({ color: 0xfef08a, emissive: 0xfbbf24, emissiveIntensity: 0.9 });
-    [[625, 395], [975, 395], [625, 635], [975, 635]].forEach(([lx, ly]) => {
+    [
+      [1040, 705], [1560, 705], [1040, 1045], [1560, 1045],
+      [750, 340], [1850, 340], [750, 1290], [1850, 1290]
+    ].forEach(([lx, ly]) => {
       const lGrp = new THREE.Group();
       lGrp.position.set(to3DX(lx), 0, to3DZ(ly));
       const pole = new THREE.Mesh(new THREE.CylinderGeometry(0.14, 0.2, 4.4, 8), lampMat);
@@ -782,6 +801,15 @@ window.MayaWorld = (() => {
       bulb.position.y = 4.6;
       lGrp.add(pole, bulb);
       scene.add(lGrp);
+    });
+
+    // Park Benches
+    const benchMat = new THREE.MeshStandardMaterial({ color: 0xd97706, roughness: 0.7 });
+    [[1160, 740], [1440, 740], [1160, 1010], [1440, 1010]].forEach(([bx, by]) => {
+      const bench = new THREE.Mesh(new THREE.BoxGeometry(2.8, 0.5, 1.0), benchMat);
+      bench.position.set(to3DX(bx), 0.45, to3DZ(by));
+      bench.castShadow = true;
+      scene.add(bench);
     });
 
     // Click-to-walk 3D Target Ring
@@ -796,15 +824,15 @@ window.MayaWorld = (() => {
 
     // Decorative Fluffy 3D Clouds
     const cloudMat = new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.85 });
-    for (let i = 0; i < 8; i++) {
+    for (let i = 0; i < 12; i++) {
       const cGrp = new THREE.Group();
       for (let j = 0; j < 3; j++) {
-        const puff = new THREE.Mesh(new THREE.SphereGeometry(2.5 + (j === 1 ? 0.9 : 0), 10, 10), cloudMat);
-        puff.position.x = (j - 1) * 2.8;
+        const puff = new THREE.Mesh(new THREE.SphereGeometry(2.8 + (j === 1 ? 1.0 : 0), 10, 10), cloudMat);
+        puff.position.x = (j - 1) * 3.1;
         puff.scale.y = 0.65;
         cGrp.add(puff);
       }
-      cGrp.position.set(-70 + i * 22, 26 + (i % 3) * 3, -45 + (i % 4) * 24);
+      cGrp.position.set(-120 + i * 24, 28 + (i % 3) * 4, -70 + (i % 5) * 32);
       scene.add(cGrp);
       clouds.push(cGrp);
     }
@@ -822,11 +850,13 @@ window.MayaWorld = (() => {
     });
 
     const spots = [
-      [590, 480, "coin"], [610, 560, "coin"], [980, 470, "coin"], [960, 580, "coin"],
-      [780, 370, "goldbar"], [830, 640, "coin"], [470, 520, "coin"], [390, 420, "coin"],
-      [1130, 520, "coin"], [1360, 500, "goldbar"], [1390, 670, "coin"], [740, 820, "coin"],
-      [920, 845, "goldbar"], [1220, 860, "coin"], [320, 860, "coin"], [560, 260, "coin"],
-      [1040, 240, "coin"], [230, 380, "coin"]
+      [1080, 780, "coin"], [1100, 960, "coin"], [1510, 790, "coin"], [1490, 970, "coin"],
+      [1300, 680, "goldbar"], [1300, 1080, "coin"], [900, 880, "coin"], [720, 740, "coin"],
+      [1720, 875, "coin"], [1920, 960, "goldbar"], [1980, 1140, "coin"], [2200, 1080, "coin"],
+      [1020, 1250, "coin"], [1550, 1260, "goldbar"], [1860, 1260, "coin"], [760, 1250, "coin"],
+      [360, 1180, "coin"], [360, 560, "coin"], [640, 380, "coin"], [980, 380, "goldbar"],
+      [1580, 380, "coin"], [1920, 380, "coin"], [2190, 560, "goldbar"], [1040, 1410, "coin"],
+      [1640, 1410, "coin"], [2185, 1380, "goldbar"], [540, 1400, "coin"], [1300, 480, "coin"]
     ];
 
     spots.forEach(([x, y, kind], idx) => {
@@ -850,7 +880,7 @@ window.MayaWorld = (() => {
     maya.rig.extras.dressMat.color.set(dressColor);
 
     maya.rig.extras.crown.visible = state.equipped.crown === "tiara_gold";
-    maya.rig.extras.necklace.visible = state.equipped.necklace === "necklace_gold" || state.equipped.necklace === "rani_haar";
+    maya.rig.extras.necklace.visible = state.equipped.necklace === "necklace_gold" || state.equipped.necklace === "rani_haar" || state.equipped.necklace === "gold_choker";
     maya.rig.extras.raniHaar.visible = state.equipped.necklace === "rani_haar";
     maya.rig.extras.earrings.visible = Boolean(state.equipped.earrings);
     maya.rig.extras.bangles.forEach((b) => { b.visible = Boolean(state.equipped.bangles); });
@@ -887,16 +917,17 @@ window.MayaWorld = (() => {
   }
 
   function collidesWithWorld(nx, ny) {
-    if (nx < 26 || nx > D.worldWidth - 26 || ny < 36 || ny > D.worldHeight - 26) return true;
-    const onPier = nx >= 1110 && nx <= 1210 && ny >= 820 && ny <= 945;
-    if (nx > 680 && ny > 895 && !onPier) return true;
+    if (nx < 30 || nx > D.worldWidth - 30 || ny < 40 || ny > D.worldHeight - 30) return true;
+    const onPier1 = nx >= 1245 && nx <= 1355 && ny >= 1380 && ny <= 1570;
+    const onPier2 = nx >= 2130 && nx <= 2240 && ny >= 1380 && ny <= 1560;
+    if (ny > 1475 && !onPier1 && !onPier2) return true;
 
     for (const b of D.buildings) {
       if (nx > b.x - 14 && nx < b.x + b.w + 14 && ny > b.y - 10 && ny < b.y + b.h + 12) {
         return true;
       }
     }
-    if (Math.hypot(nx - 800, ny - 515) < 50) return true;
+    if (Math.hypot(nx - 1300, ny - 875) < 54) return true;
     return false;
   }
 
@@ -1071,10 +1102,10 @@ window.MayaWorld = (() => {
       }
     }
 
-    const speed = maya.baseSpeed * (maya.onCycle ? 1.75 : 1) * (speedBoostTimer > 0 ? 1.38 : 1);
+    const speed = maya.baseSpeed * (maya.onCycle ? 1.26 : 1) * (speedBoostTimer > 0 ? 1.32 : 1);
     maya.walking = !paused && (vx !== 0 || vy !== 0);
     if (maya.walking) {
-      maya.stepPhase += dt * (maya.onCycle ? 13 : 11);
+      maya.stepPhase += dt * (maya.onCycle ? 8.5 : 11);
       moveEntity(maya, vx * speed * dt, vy * speed * dt);
       const desiredRot = Math.atan2(vx, vy);
       maya.rotY = lerpAngle(maya.rotY, desiredRot, Math.min(1, dt * 12));
@@ -1092,19 +1123,19 @@ window.MayaWorld = (() => {
       cycle.mesh.root.rotation.y = maya.rotY;
 
       maya.rig.body.position.z = -0.22;
-      maya.rig.body.position.y = 0.72 + (maya.walking ? Math.abs(Math.sin(maya.stepPhase)) * 0.04 : 0);
+      maya.rig.body.position.y = 0.72 + (maya.walking ? Math.abs(Math.sin(maya.stepPhase)) * 0.03 : 0);
       maya.rig.leftArmPivot.rotation.x = -0.9;
       maya.rig.rightArmPivot.rotation.x = -0.9;
-      const pedal = maya.walking ? Math.sin(maya.stepPhase) * 0.45 : 0;
+      const pedal = maya.walking ? Math.sin(maya.stepPhase) * 0.42 : 0;
       maya.rig.leftLegPivot.rotation.x = -0.65 + pedal;
       maya.rig.rightLegPivot.rotation.x = -0.65 - pedal;
 
       if (maya.walking) {
-        cycle.wheelAngle += dt * 9.5;
+        cycle.wheelAngle += dt * 5.8;
         cycle.frontWheel.rotation.x = cycle.wheelAngle;
         cycle.rearWheel.rotation.x = cycle.wheelAngle;
         cycle.crank.rotation.x = cycle.wheelAngle * 0.7;
-        if (Math.random() < 0.25) {
+        if (Math.random() < 0.18) {
           addSparkles(
             maya.x - Math.sin(maya.rotY) * 14,
             maya.y - Math.cos(maya.rotY) * 14,
@@ -1233,12 +1264,12 @@ window.MayaWorld = (() => {
     }
     waterDrops.forEach((wd) => {
       wd.phase = (wd.phase + dt * 0.9) % 1;
-      const r = wd.phase * 3.1;
-      const y = 2.4 + Math.sin(wd.phase * Math.PI) * 1.7 - wd.phase * 1.9;
+      const r = wd.phase * 3.3;
+      const y = 2.4 + Math.sin(wd.phase * Math.PI) * 1.8 - wd.phase * 1.9;
       wd.mesh.position.set(
-        to3DX(800) + Math.cos(wd.angle) * r,
+        to3DX(1300) + Math.cos(wd.angle) * r,
         Math.max(0.45, y),
-        to3DZ(515) + Math.sin(wd.angle) * r
+        to3DZ(875) + Math.sin(wd.angle) * r
       );
     });
     if (lakeMesh) {
@@ -1246,7 +1277,7 @@ window.MayaWorld = (() => {
     }
     clouds.forEach((c) => {
       c.position.x += dt * 0.8;
-      if (c.position.x > 100) c.position.x = -100;
+      if (c.position.x > 145) c.position.x = -145;
     });
 
     // Smooth Third-Person Camera Update
