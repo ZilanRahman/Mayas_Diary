@@ -1,6 +1,6 @@
 window.MAYA_DATA = {
-  worldWidth: 2600,
-  worldHeight: 1750,
+  worldWidth: 3400,
+  worldHeight: 2200,
 
   i18n: {
     bn: {
@@ -44,28 +44,24 @@ window.MAYA_DATA = {
   },
 
   zones: [
-    { id: "park", x1: 820, y1: 560, x2: 1780, y2: 1200, name: { bn: "⛲ গ্র্যান্ড সোনালি পার্ক", en: "⛲ Grand Golden Park" } },
-    { id: "home", x1: 0, y1: 0, x2: 820, y2: 640, name: { bn: "🏡 মায়ার বাড়ি ও রোজ গার্ডেন", en: "🏡 Maya's Villa & Garden" } },
-    { id: "gold_street", x1: 820, y1: 0, x2: 1780, y2: 560, name: { bn: "💛 গোল্ড স্ট্রিট", en: "💛 Gold Street" } },
-    { id: "fashion_street", x1: 1780, y1: 0, x2: 2600, y2: 640, name: { bn: "👗 সাকুরা বুটিক এলাকা", en: "👗 Boutique Plaza" } },
-    { id: "cafe_zone", x1: 0, y1: 640, x2: 820, y2: 1320, name: { bn: "☕ বন্ধুদের ক্যাফে কর্নার", en: "☕ Friends Café Corner" } },
-    { id: "mall_sakura", x1: 1780, y1: 640, x2: 2600, y2: 1320, name: { bn: "💎 রয়েল মল ও চেরি গার্ডেন", en: "💎 Royal Mall & Sakura Park" } },
-    { id: "lakeside", x1: 0, y1: 1320, x2: 2600, y2: 1750, name: { bn: "🏖️ বিশাল সানসেট লেকসাইড", en: "🏖️ Grand Sunset Lakeside" } }
+    { id: "park", x1: 1220, y1: 760, x2: 2200, y2: 1240, name: { bn: "⛲ গ্র্যান্ড সোনালি পার্ক", en: "⛲ Grand Golden Park" } },
+    { id: "north_res", x1: 0, y1: 0, x2: 3400, y2: 360, name: { bn: "🏘️ নর্থ রেসিডেন্সিয়াল এলাকা", en: "🏘️ North Residential Block" } },
+    { id: "school_zone", x1: 0, y1: 360, x2: 1200, y2: 760, name: { bn: "🏫 স্কুল ও মায়ার বাড়ি এলাকা", en: "🏫 School & Villa District" } },
+    { id: "gold_street", x1: 1200, y1: 360, x2: 2220, y2: 760, name: { bn: "💛 গোল্ড ও ফ্যাশন স্ট্রিট", en: "💛 Gold & Fashion Street" } },
+    { id: "college_zone", x1: 2220, y1: 360, x2: 3400, y2: 760, name: { bn: "🎓 কলেজ ক্যাম্পাস এলাকা", en: "🎓 College Campus District" } },
+    { id: "cafe_zone", x1: 0, y1: 760, x2: 1220, y2: 1280, name: { bn: "☕ ক্যাফে ও পশ্চিম আবাসিক এলাকা", en: "☕ Café & West Homes" } },
+    { id: "hospital_mall", x1: 2200, y1: 760, x2: 3400, y2: 1280, name: { bn: "🏥 হাসপাতাল, রয়েল মল ও চেরি পার্ক", en: "🏥 Hospital, Mall & Sakura" } },
+    { id: "south_res", x1: 0, y1: 1280, x2: 3400, y2: 1680, name: { bn: "🏡 সাউথ ভিলা অ্যাভিনিউ", en: "🏡 South Villa Avenue" } },
+    { id: "lakeside", x1: 0, y1: 1680, x2: 3400, y2: 2200, name: { bn: "🏖️ বিশাল সানসেট লেকসাইড", en: "🏖️ Grand Sunset Lakeside" } }
   ],
 
   buildings: [
+    // Maya's Villa & Core Shops
     {
       id: "maya_house",
       type: "wardrobe",
-      x: 240,
-      y: 140,
-      w: 240,
-      h: 170,
-      doorX: 360,
-      doorY: 325,
-      roofColor: "#ec4899",
-      wallColor: "#fff1f2",
-      trimColor: "#f59e0b",
+      x: 75, y: 475, w: 230, h: 165, doorX: 190, doorY: 655,
+      roofColor: "#ec4899", wallColor: "#fff1f2", trimColor: "#f59e0b",
       icon: "🏡",
       name: { bn: "মায়ার বাড়ি", en: "Maya's Villa" },
       actionText: { bn: "আলমারি ও সাজগোজ খুলো", en: "Open Wardrobe" }
@@ -74,15 +70,8 @@ window.MAYA_DATA = {
       id: "gold_palace",
       type: "shop",
       shopId: "gold_shop",
-      x: 1170,
-      y: 120,
-      w: 260,
-      h: 175,
-      doorX: 1300,
-      doorY: 310,
-      roofColor: "#d97706",
-      wallColor: "#fffbeb",
-      trimColor: "#fbbf24",
+      x: 1280, y: 465, w: 280, h: 180, doorX: 1420, doorY: 660,
+      roofColor: "#d97706", wallColor: "#fffbeb", trimColor: "#fbbf24",
       icon: "💛",
       name: { bn: "মায়ার গোল্ড প্যালেস", en: "Maya's Gold Palace" },
       actionText: { bn: "সোনার দোকানে ঢুকো", en: "Enter Gold Shop" }
@@ -91,15 +80,8 @@ window.MAYA_DATA = {
       id: "fashion_boutique",
       type: "shop",
       shopId: "fashion_shop",
-      x: 2050,
-      y: 135,
-      w: 250,
-      h: 170,
-      doorX: 2175,
-      doorY: 320,
-      roofColor: "#8b5cf6",
-      wallColor: "#faf5ff",
-      trimColor: "#f472b6",
+      x: 1835, y: 470, w: 270, h: 175, doorX: 1970, doorY: 660,
+      roofColor: "#8b5cf6", wallColor: "#faf5ff", trimColor: "#f472b6",
       icon: "👗",
       name: { bn: "সাকুরা ফ্যাশন বুটিক", en: "Sakura Fashion Boutique" },
       actionText: { bn: "ফ্যাশন দোকানে ঢুকো", en: "Enter Fashion Shop" }
@@ -108,15 +90,8 @@ window.MAYA_DATA = {
       id: "friends_cafe",
       type: "shop",
       shopId: "cafe_shop",
-      x: 230,
-      y: 740,
-      w: 240,
-      h: 170,
-      doorX: 350,
-      doorY: 925,
-      roofColor: "#0ea5e9",
-      wallColor: "#f0f9ff",
-      trimColor: "#fb923c",
+      x: 75, y: 920, w: 230, h: 165, doorX: 190, doorY: 1100,
+      roofColor: "#0ea5e9", wallColor: "#f0f9ff", trimColor: "#fb923c",
       icon: "☕",
       name: { bn: "হ্যাপি ফ্রেন্ডস ক্যাফে", en: "Happy Friends Café" },
       actionText: { bn: "ক্যাফে ও চশমা শপে ঢুকো", en: "Enter Café & Shades" }
@@ -125,42 +100,89 @@ window.MAYA_DATA = {
       id: "royal_mall",
       type: "shop",
       shopId: "royal_shop",
-      x: 2050,
-      y: 690,
-      w: 270,
-      h: 180,
-      doorX: 2185,
-      doorY: 885,
-      roofColor: "#be185d",
-      wallColor: "#fff1f2",
-      trimColor: "#fbbf24",
+      x: 2350, y: 910, w: 260, h: 175, doorX: 2480, doorY: 1100,
+      roofColor: "#be185d", wallColor: "#fff1f2", trimColor: "#fbbf24",
       icon: "💎",
       name: { bn: "রয়েল লাক্সারি মল", en: "Royal Luxury Mall" },
       actionText: { bn: "রয়েল মলে ঢুকো", en: "Enter Royal Mall" }
-    }
+    },
+
+    // School, College & Hospital
+    {
+      id: "maya_school",
+      type: "civic",
+      civicKind: "school",
+      x: 500, y: 455, w: 320, h: 190, doorX: 660, doorY: 660,
+      roofColor: "#ea580c", wallColor: "#fff7ed", trimColor: "#facc15",
+      icon: "🏫",
+      name: { bn: "মায়া মডেল স্কুল", en: "Maya Model School" },
+      actionText: { bn: "স্কুলে ঢুকো 🏫", en: "Visit School 🏫" }
+    },
+    {
+      id: "city_college",
+      type: "civic",
+      civicKind: "college",
+      x: 2410, y: 450, w: 340, h: 195, doorX: 2580, doorY: 660,
+      roofColor: "#1d4ed8", wallColor: "#eff6ff", trimColor: "#60a5fa",
+      icon: "🎓",
+      name: { bn: "গোল্ডেন সিটি কলেজ", en: "Golden City College" },
+      actionText: { bn: "কলেজ ক্যাম্পাসে যাও 🎓", en: "Visit College 🎓" }
+    },
+    {
+      id: "city_hospital",
+      type: "civic",
+      civicKind: "hospital",
+      x: 2655, y: 900, w: 270, h: 185, doorX: 2790, doorY: 1100,
+      roofColor: "#dc2626", wallColor: "#ffffff", trimColor: "#f87171",
+      icon: "🏥",
+      name: { bn: "সানশাইন সিটি হাসপাতাল", en: "Sunshine City Hospital" },
+      actionText: { bn: "হাসপাতালে ঢুকো 🏥", en: "Visit Hospital 🏥" }
+    },
+
+    // 20 Residential Houses across the Society
+    { id: "house_1", type: "house", x: 460, y: 80, w: 175, h: 140, doorX: 547, doorY: 235, roofColor: "#f43f5e", wallColor: "#fff1f2", trimColor: "#fda4af", icon: "🏠", name: { bn: "রোজ ভিলা", en: "Rose Villa" }, actionText: { bn: "বাড়িতে নক করো", en: "Knock on Door" } },
+    { id: "house_2", type: "house", x: 675, y: 80, w: 175, h: 140, doorX: 762, doorY: 235, roofColor: "#0ea5e9", wallColor: "#f0f9ff", trimColor: "#7dd3fc", icon: "🏠", name: { bn: "নীল কুটির", en: "Blue Cottage" }, actionText: { bn: "বাড়িতে নক করো", en: "Knock on Door" } },
+    { id: "house_3", type: "house", x: 890, y: 80, w: 175, h: 140, doorX: 977, doorY: 235, roofColor: "#f59e0b", wallColor: "#fffbeb", trimColor: "#fcd34d", icon: "🏠", name: { bn: "সোনালি বাড়ি", en: "Sunny House" }, actionText: { bn: "বাড়িতে নক করো", en: "Knock on Door" } },
+    { id: "house_4", type: "house", x: 1235, y: 80, w: 175, h: 140, doorX: 1322, doorY: 235, roofColor: "#10b981", wallColor: "#ecfdf5", trimColor: "#6ee7b7", icon: "🏠", name: { bn: "সবুজ ছায়া", en: "Green Haven" }, actionText: { bn: "বাড়িতে নক করো", en: "Knock on Door" } },
+    { id: "house_5", type: "house", x: 1445, y: 80, w: 175, h: 140, doorX: 1532, doorY: 235, roofColor: "#8b5cf6", wallColor: "#f5f3ff", trimColor: "#c4b5fd", icon: "🏠", name: { bn: "ল্যাভেন্ডার হোম", en: "Lavender Home" }, actionText: { bn: "বাড়িতে নক করো", en: "Knock on Door" } },
+    { id: "house_6", type: "house", x: 1775, y: 80, w: 175, h: 140, doorX: 1862, doorY: 235, roofColor: "#ec4899", wallColor: "#fdf2f8", trimColor: "#f9a8d4", icon: "🏠", name: { bn: "পিঙ্ক প্যালেস", en: "Pink Nest" }, actionText: { bn: "বাড়িতে নক করো", en: "Knock on Door" } },
+    { id: "house_7", type: "house", x: 1985, y: 80, w: 175, h: 140, doorX: 2072, doorY: 235, roofColor: "#06b6d4", wallColor: "#ecfeff", trimColor: "#67e8f9", icon: "🏠", name: { bn: "আকাশ ভিলা", en: "Sky Villa" }, actionText: { bn: "বাড়িতে নক করো", en: "Knock on Door" } },
+    { id: "house_8", type: "house", x: 2335, y: 80, w: 175, h: 140, doorX: 2422, doorY: 235, roofColor: "#f97316", wallColor: "#fff7ed", trimColor: "#fdba74", icon: "🏠", name: { bn: "অরেঞ্জ কটেজ", en: "Peach Cottage" }, actionText: { bn: "বাড়িতে নক করো", en: "Knock on Door" } },
+    { id: "house_9", type: "house", x: 2540, y: 80, w: 175, h: 140, doorX: 2627, doorY: 235, roofColor: "#6366f1", wallColor: "#eef2ff", trimColor: "#a5b4fc", icon: "🏠", name: { bn: "তারা নিবাস", en: "Starlight Home" }, actionText: { bn: "বাড়িতে নক করো", en: "Knock on Door" } },
+    { id: "house_10", type: "house", x: 2745, y: 80, w: 175, h: 140, doorX: 2832, doorY: 235, roofColor: "#14b8a6", wallColor: "#f0fdfa", trimColor: "#5eead4", icon: "🏠", name: { bn: "মুক্তা বাড়ি", en: "Pearl House" }, actionText: { bn: "বাড়িতে নক করো", en: "Knock on Door" } },
+    { id: "house_11", type: "house", x: 880, y: 495, w: 185, h: 145, doorX: 972, doorY: 655, roofColor: "#e11d48", wallColor: "#fff1f2", trimColor: "#fda4af", icon: "🏠", name: { bn: "টিউলিপ ভিলা", en: "Tulip Villa" }, actionText: { bn: "বাড়িতে নক করো", en: "Knock on Door" } },
+    { id: "house_12", type: "house", x: 3090, y: 495, w: 190, h: 145, doorX: 3185, doorY: 655, roofColor: "#7c3aed", wallColor: "#f5f3ff", trimColor: "#c4b5fd", icon: "🏠", name: { bn: "অর্কিড হাউস", en: "Orchid House" }, actionText: { bn: "বাড়িতে নক করো", en: "Knock on Door" } },
+    { id: "house_13", type: "house", x: 470, y: 940, w: 185, h: 145, doorX: 562, doorY: 1100, roofColor: "#0284c7", wallColor: "#f0f9ff", trimColor: "#7dd3fc", icon: "🏠", name: { bn: "প্রীতি ভবন", en: "Preeti Home" }, actionText: { bn: "বাড়িতে নক করো", en: "Knock on Door" } },
+    { id: "house_14", type: "house", x: 780, y: 940, w: 185, h: 145, doorX: 872, doorY: 1100, roofColor: "#d97706", wallColor: "#fffbeb", trimColor: "#fcd34d", icon: "🏠", name: { bn: "হানি কটেজ", en: "Honey Cottage" }, actionText: { bn: "বাড়িতে নক করো", en: "Knock on Door" } },
+    { id: "house_15", type: "house", x: 90, y: 1365, w: 185, h: 145, doorX: 182, doorY: 1525, roofColor: "#ec4899", wallColor: "#fdf2f8", trimColor: "#f9a8d4", icon: "🏠", name: { bn: "বেলী কুটির", en: "Lily Cottage" }, actionText: { bn: "বাড়িতে নক করো", en: "Knock on Door" } },
+    { id: "house_16", type: "house", x: 470, y: 1365, w: 185, h: 145, doorX: 562, doorY: 1525, roofColor: "#059669", wallColor: "#ecfdf5", trimColor: "#6ee7b7", icon: "🏠", name: { bn: "শ্যামলী নিবাস", en: "Emerald Villa" }, actionText: { bn: "বাড়িতে নক করো", en: "Knock on Door" } },
+    { id: "house_17", type: "house", x: 780, y: 1365, w: 185, h: 145, doorX: 872, doorY: 1525, roofColor: "#9333ea", wallColor: "#faf5ff", trimColor: "#d8b4fe", icon: "🏠", name: { bn: "স্বপ্নপুরী", en: "Dream House" }, actionText: { bn: "বাড়িতে নক করো", en: "Knock on Door" } },
+    { id: "house_18", type: "house", x: 1330, y: 1365, w: 190, h: 145, doorX: 1425, doorY: 1525, roofColor: "#2563eb", wallColor: "#eff6ff", trimColor: "#93c5fd", icon: "🏠", name: { bn: "লেকভিউ বাড়ি", en: "Lakeview Villa" }, actionText: { bn: "বাড়িতে নক করো", en: "Knock on Door" } },
+    { id: "house_19", type: "house", x: 1880, y: 1365, w: 190, h: 145, doorX: 1975, doorY: 1525, roofColor: "#db2777", wallColor: "#fdf2f8", trimColor: "#f472b6", icon: "🏠", name: { bn: "সাকুরা হোম", en: "Sakura Villa" }, actionText: { bn: "বাড়িতে নক করো", en: "Knock on Door" } },
+    { id: "house_20", type: "house", x: 2450, y: 1365, w: 195, h: 145, doorX: 2547, doorY: 1525, roofColor: "#ca8a04", wallColor: "#fefce8", trimColor: "#fde047", icon: "🏠", name: { bn: "গোল্ডেন ম্যানর", en: "Golden Manor" }, actionText: { bn: "বাড়িতে নক করো", en: "Knock on Door" } }
   ],
 
   photoSpots: [
     {
       id: "fountain_spot",
-      x: 1300,
-      y: 945,
+      x: 1700,
+      y: 1050,
       icon: "⛲",
       name: { bn: "গ্র্যান্ড সোনালি ফোয়ারা", en: "Grand Golden Fountain" },
       note: { bn: "বিশাল সোনালি ফোয়ারার সামনে দারুণ বিকেল!", en: "Sparkling afternoon by the Grand Golden Fountain!" }
     },
     {
       id: "sakura_spot",
-      x: 1920,
-      y: 1080,
+      x: 3180,
+      y: 1020,
       icon: "🌸",
       name: { bn: "চেরি ব্লসম গার্ডেন", en: "Cherry Blossom Garden" },
       note: { bn: "গোলাপি চেরি ফুলের নিচে মিষ্টি স্মৃতি!", en: "Dreamy photos under pink cherry blossoms!" }
     },
     {
       id: "lake_pier",
-      x: 1300,
-      y: 1410,
+      x: 1700,
+      y: 1790,
       icon: "🏖️",
       name: { bn: "গ্র্যান্ড লেকসাইড পিয়ার", en: "Grand Lakeside Pier" },
       note: { bn: "বিশাল লেকের ধারে সাইকেল রাইড ও সানসেট!", en: "Breezy golden sunset & cycle ride by the Lake!" }
@@ -422,8 +444,8 @@ window.MAYA_DATA = {
       avatarEmoji: "👧🏽",
       dressColor: "#0ea5e9",
       hairColor: "#2c1921",
-      homeX: 1180,
-      homeY: 940,
+      homeX: 1560,
+      homeY: 1030,
       questReward: 140,
       greetings: {
         bn: [
@@ -447,8 +469,8 @@ window.MAYA_DATA = {
       avatarEmoji: "👩🏽",
       dressColor: "#f59e0b",
       hairColor: "#3f2018",
-      homeX: 1410,
-      homeY: 345,
+      homeX: 1530,
+      homeY: 685,
       questReward: 180,
       greetings: {
         bn: [
@@ -472,8 +494,8 @@ window.MAYA_DATA = {
       avatarEmoji: "👱🏽‍♀️",
       dressColor: "#a855f7",
       hairColor: "#4a2511",
-      homeX: 2050,
-      homeY: 365,
+      homeX: 2070,
+      homeY: 685,
       questReward: 160,
       greetings: {
         bn: [
@@ -497,8 +519,8 @@ window.MAYA_DATA = {
       avatarEmoji: "🧑🏽‍🦱",
       dressColor: "#10b981",
       hairColor: "#1f1419",
-      homeX: 480,
-      homeY: 960,
+      homeX: 280,
+      homeY: 1110,
       questReward: 150,
       greetings: {
         bn: [
@@ -522,8 +544,8 @@ window.MAYA_DATA = {
       avatarEmoji: "👩🏻‍🎤",
       dressColor: "#ec4899",
       hairColor: "#4c1d95",
-      homeX: 2040,
-      homeY: 940,
+      homeX: 2580,
+      homeY: 1115,
       questReward: 220,
       greetings: {
         bn: [

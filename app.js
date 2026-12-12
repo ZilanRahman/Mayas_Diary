@@ -509,6 +509,101 @@
     });
   }
 
+  const visitedPlaces = new Set();
+
+  function openPlaceDialogue(building) {
+    window.MayaWorld.setPaused(true);
+    const box = document.getElementById("dialogue-box");
+    box.hidden = false;
+    renderPrompt();
+
+    const firstVisit = !visitedPlaces.has(building.id);
+    visitedPlaces.add(building.id);
+
+    let roleBn = "প্রতিবেশী";
+    let roleEn = "Neighbor";
+    let msgBn = `হ্যালো মায়া! ${building.name.bn}-এ আসার জন্য ধন্যবাদ!`;
+    let msgEn = `Hello Maya! So lovely of you to visit ${building.name.en}!`;
+    let gift = 20;
+
+    if (building.civicKind === "school") {
+      roleBn = "প্রিন্সিপাল ম্যাম";
+      roleEn = "School Principal";
+      gift = 50;
+      msgBn = firstVisit
+        ? "স্বাগতম মায়া! আজকের ক্লাস আর কুইজে দারুণ করেছো—তোমার জন্য +৫০ সোনা স্কলারশিপ!"
+        : "আবার স্কুলে এসেছো মায়া! মন দিয়ে পড়াশোনা আর বন্ধুদের সাথে আনন্দ করো!";
+      msgEn = firstVisit
+        ? "Welcome Maya! Great job in class today—here is a +50 Gold scholarship!"
+        : "Great to see you back at Maya Model School!";
+    } else if (building.civicKind === "college") {
+      roleBn = "ক্যাম্পাস গাইড";
+      roleEn = "Campus Guide";
+      gift = 60;
+      msgBn = firstVisit
+        ? "গোল্ডেন সিটি কলেজে স্বাগতম! লাইব্রেরি ও ক্যাম্পাস ঘুরে +৬০ সোনা বোনাস পেলে!"
+        : "কলেজ ক্যাম্পাসটা সবসময়ই প্রাণবন্ত তাই না মায়া?";
+      msgEn = firstVisit
+        ? "Welcome to Golden City College! Enjoy a +60 Gold campus bonus!"
+        : "The college campus is always buzzing with energy!";
+    } else if (building.civicKind === "hospital") {
+      roleBn = "ডাক্তার আপা";
+      roleEn = "City Doctor";
+      gift = 40;
+      window.MayaWorld.boostSpeed(25);
+      msgBn = firstVisit
+        ? "হ্যালো মায়া! চেক-আপ একদম পারফেক্ট! এনার্জি বুস্ট আর +৪০ সোনা নাও!"
+        : "সুস্থ থাকো আর আনন্দ নিয়ে সোসাইটিতে ঘুরে বেড়াও মায়া! (এনার্জি বুস্ট!)";
+      msgEn = firstVisit
+        ? "Hi Maya! Health checkup is 100% great! Take an energy boost +40 Gold!"
+        : "Stay healthy and happy exploring the Society! (Energy Boost!)";
+    } else if (firstVisit) {
+      msgBn = `হ্যালো মায়া! ${building.name.bn}-এ স্বাগতম! আমাদের মিষ্টি উপহার +২০ সোনা নাও!`;
+      msgEn = `Welcome to ${building.name.en}, Maya! Here is a sweet +20 Gold gift!`;
+    }
+
+    if (firstVisit) {
+      state.gold += gift;
+      state.totalGoldEarned += gift;
+      window.MayaAudio.coin();
+      launchConfetti(14);
+      saveState();
+      renderHud();
+      showToast(`🪙 +${gift} ${state.lang === "bn" ? "সোনা উপহার!" : "Gold Gift!"}`);
+    }
+
+    document.getElementById("dialogue-avatar").textContent = building.icon;
+    document.getElementById("dialogue-speaker").textContent = t(building.name);
+    document.getElementById("dialogue-role").textContent = state.lang === "bn" ? roleBn : roleEn;
+    document.getElementById("dialogue-text").textContent = state.lang === "bn" ? msgBn : msgEn;
+
+    const actions = document.getElementById("dialogue-actions");
+    actions.innerHTML = "";
+
+    const photoBtn = document.createElement("button");
+    photoBtn.className = "dlg-btn";
+    photoBtn.type = "button";
+    photoBtn.textContent = state.lang === "bn" ? "📸 এখানে ছবি তোলো" : "📸 Snap Photo Here";
+    photoBtn.addEventListener("click", () => {
+      saveDiaryPhoto({
+        spotName: building.name,
+        note: {
+          bn: `${building.name.bn}-এ দারুণ একটা মুহূর্ত!`,
+          en: `Lovely visit at ${building.name.en}!`
+        }
+      });
+      closeDialogue();
+    });
+    actions.appendChild(photoBtn);
+
+    const okBtn = document.createElement("button");
+    okBtn.className = "dlg-btn gold";
+    okBtn.type = "button";
+    okBtn.textContent = state.lang === "bn" ? "ধন্যবাদ! 😊" : "Thank You! 😊";
+    okBtn.addEventListener("click", closeDialogue);
+    actions.appendChild(okBtn);
+  }
+
   function handleInteract(prompt) {
     if (!prompt) return;
     if (prompt.kind === "building") {
@@ -519,8 +614,10 @@
         window.MayaWorld.setPaused(true);
         renderWardrobe();
         document.getElementById("wardrobe-modal").hidden = false;
-      } else {
+      } else if (prompt.data.type === "shop") {
         openShop(prompt.data.shopId);
+      } else {
+        openPlaceDialogue(prompt.data);
       }
     } else if (prompt.kind === "friend") {
       openFriendDialogue(prompt.data);

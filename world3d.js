@@ -46,9 +46,9 @@ window.MayaWorld = (() => {
 
   // Maya entity (in 2D coordinates for clean shared collision/zone logic, synced to 3D!)
   const maya = {
-    x: 1150,
-    y: 890,
-    baseSpeed: 230,
+    x: 1520,
+    y: 990,
+    baseSpeed: 115,
     rotY: 0,
     walking: false,
     onCycle: false,
@@ -59,8 +59,8 @@ window.MayaWorld = (() => {
 
   // Maya's Pink & Gold 3D Bicycle
   const cycle = {
-    x: 1095,
-    y: 895,
+    x: 1465,
+    y: 995,
     rotY: 0.4,
     wheelAngle: 0,
     mesh: null,
@@ -501,20 +501,20 @@ window.MayaWorld = (() => {
   function buildEnvironment() {
     // Sky & Fog
     scene.background = new THREE.Color(0xffe9f2);
-    scene.fog = new THREE.Fog(0xffe9f2, 95, 255);
+    scene.fog = new THREE.Fog(0xffe9f2, 115, 320);
 
     // Lights
     const hemi = new THREE.HemisphereLight(0xfff8e7, 0x4ade80, 0.62);
     scene.add(hemi);
 
     const sun = new THREE.DirectionalLight(0xfff1cc, 0.85);
-    sun.position.set(55, 85, 45);
+    sun.position.set(70, 110, 60);
     sun.castShadow = true;
     sun.shadow.mapSize.width = 2048;
     sun.shadow.mapSize.height = 2048;
     sun.shadow.camera.near = 10;
-    sun.shadow.camera.far = 260;
-    const d = 140;
+    sun.shadow.camera.far = 360;
+    const d = 185;
     sun.shadow.camera.left = -d;
     sun.shadow.camera.right = d;
     sun.shadow.camera.top = d;
@@ -523,7 +523,7 @@ window.MayaWorld = (() => {
 
     // Base Lush Grass Plane
     const grass = new THREE.Mesh(
-      new THREE.PlaneGeometry(HALF_W * 2 + 50, HALF_H * 2 + 50),
+      new THREE.PlaneGeometry(HALF_W * 2 + 60, HALF_H * 2 + 60),
       new THREE.MeshStandardMaterial({ color: 0x6ee7b7, roughness: 0.95 })
     );
     grass.rotation.x = -Math.PI / 2;
@@ -540,25 +540,28 @@ window.MayaWorld = (() => {
       mesh.receiveShadow = true;
       scene.add(mesh);
     };
-    addRoad(260, 340, 2000, 82);  // North Grand Avenue
-    addRoad(260, 1210, 2000, 82); // South Lakeside Boulevard
-    addRoad(320, 340, 84, 952);   // West Avenue
-    addRoad(1258, 340, 84, 952);  // Center Boulevard
-    addRoad(2145, 340, 84, 952);  // East Mall Boulevard
-    addRoad(320, 840, 1909, 70);  // Cross-Park Promenade
+    addRoad(180, 260, 2940, 80);   // North Residential Lane
+    addRoad(140, 690, 3100, 85);   // Main Shopping & Campus Avenue
+    addRoad(140, 1135, 3000, 85);  // Central Park & Hospital Avenue
+    addRoad(140, 1575, 2960, 85);  // South Villa & Lakeside Boulevard
+    addRoad(340, 260, 80, 1400);   // West Avenue
+    addRoad(1120, 260, 80, 1400);  // School-Park Avenue
+    addRoad(1660, 260, 80, 1500);  // Central Grand Boulevard
+    addRoad(2220, 260, 80, 1400);  // Mall-Hospital Avenue
+    addRoad(2960, 260, 80, 1400);  // East Campus Avenue
 
     // Grand Central Golden Park Plaza
     const plaza = new THREE.Mesh(
-      new THREE.BoxGeometry(54, 0.12, 36),
+      new THREE.BoxGeometry(62, 0.12, 34),
       new THREE.MeshStandardMaterial({ color: 0xfff7ed, roughness: 0.8 })
     );
-    plaza.position.set(to3DX(1300), 0.04, to3DZ(875));
+    plaza.position.set(to3DX(1700), 0.04, to3DZ(975));
     plaza.receiveShadow = true;
     scene.add(plaza);
 
     // 3D Central Golden Fountain
     const fGroup = new THREE.Group();
-    fGroup.position.set(to3DX(1300), 0, to3DZ(875));
+    fGroup.position.set(to3DX(1700), 0, to3DZ(975));
     const poolRim = new THREE.Mesh(
       new THREE.TorusGeometry(4.8, 0.48, 12, 32),
       new THREE.MeshStandardMaterial({ color: 0xfde047, emissive: 0xd97706, emissiveIntensity: 0.35, metalness: 0.35, roughness: 0.28 })
@@ -606,31 +609,31 @@ window.MayaWorld = (() => {
 
     // Grand Sunset Sandy Beach & 3D Lake across the Southern Coast
     const beach = new THREE.Mesh(
-      new THREE.BoxGeometry(265, 0.09, 24),
+      new THREE.BoxGeometry(345, 0.09, 24),
       new THREE.MeshStandardMaterial({ color: 0xfde68a, roughness: 0.9 })
     );
-    beach.position.set(to3DX(1300), 0.02, to3DZ(1435));
+    beach.position.set(to3DX(1700), 0.02, to3DZ(1830));
     beach.receiveShadow = true;
     scene.add(beach);
 
     lakeMesh = new THREE.Mesh(
-      new THREE.BoxGeometry(265, 0.14, 30),
+      new THREE.BoxGeometry(345, 0.14, 34),
       new THREE.MeshStandardMaterial({ color: 0x38bdf8, roughness: 0.18, metalness: 0.15 })
     );
-    lakeMesh.position.set(to3DX(1300), 0.05, to3DZ(1615));
+    lakeMesh.position.set(to3DX(1700), 0.05, to3DZ(2040));
     scene.add(lakeMesh);
 
     // Two Wooden Piers
     const woodMat = new THREE.MeshStandardMaterial({ color: 0xb45309, roughness: 0.8 });
-    [1300, 2185].forEach((pierX) => {
-      const pier = new THREE.Mesh(new THREE.BoxGeometry(10, 0.35, 18), woodMat);
-      pier.position.set(to3DX(pierX), 0.22, to3DZ(1475));
+    [1700, 2600].forEach((pierX) => {
+      const pier = new THREE.Mesh(new THREE.BoxGeometry(10, 0.35, 19), woodMat);
+      pier.position.set(to3DX(pierX), 0.22, to3DZ(1870));
       pier.castShadow = true;
       pier.receiveShadow = true;
       scene.add(pier);
 
       for (const px of [-4.5, 4.5]) {
-        for (const pz of [-7, 0, 7]) {
+        for (const pz of [-7.5, 0, 7.5]) {
           const post = new THREE.Mesh(new THREE.CylinderGeometry(0.24, 0.24, 1.3, 8), woodMat);
           post.position.set(pier.position.x + px, 0.6, pier.position.z + pz);
           post.castShadow = true;
@@ -660,7 +663,8 @@ window.MayaWorld = (() => {
       const bd = b.h * SCALE;
       const cx = to3DX(b.x + b.w / 2);
       const cz = to3DZ(b.y + b.h / 2);
-      const wallH = 6.2;
+      const isHouse = b.type === "house";
+      const wallH = isHouse ? 4.8 : (b.civicKind ? 7.2 : 6.2);
 
       const grp = new THREE.Group();
       grp.position.set(cx, 0, cz);
@@ -677,78 +681,135 @@ window.MayaWorld = (() => {
 
       // Trim Base
       const baseTrim = new THREE.Mesh(
-        new THREE.BoxGeometry(bw + 0.4, 0.7, bd + 0.4),
+        new THREE.BoxGeometry(bw + 0.4, 0.65, bd + 0.4),
         new THREE.MeshStandardMaterial({ color: new THREE.Color(b.trimColor), roughness: 0.45 })
       );
-      baseTrim.position.y = 0.35;
+      baseTrim.position.y = 0.32;
       grp.add(baseTrim);
 
       // Roof
       const roof = new THREE.Mesh(
-        new THREE.BoxGeometry(bw + 1.4, 1.4, bd + 1.4),
+        new THREE.BoxGeometry(bw + 1.2, 1.3, bd + 1.2),
         new THREE.MeshStandardMaterial({ color: new THREE.Color(b.roofColor), roughness: 0.5 })
       );
-      roof.position.y = wallH + 0.7;
+      roof.position.y = wallH + 0.65;
       roof.castShadow = true;
       grp.add(roof);
 
-      // Extra Gold Dome on Gold Palace or Diamond Gem on Royal Mall
+      // Special Landmarks (Gold Dome, Diamond, School Clock Tower, College Dome, Hospital Red Cross)
+      let extraSignY = 3.1;
       if (b.id === "gold_palace") {
         const dome = new THREE.Mesh(
           new THREE.SphereGeometry(3.4, 20, 14, 0, Math.PI * 2, 0, Math.PI / 2),
           new THREE.MeshStandardMaterial({ color: 0xfde047, emissive: 0xd97706, emissiveIntensity: 0.35, metalness: 0.4, roughness: 0.2 })
         );
-        dome.position.y = wallH + 1.3;
+        dome.position.y = wallH + 1.25;
         dome.castShadow = true;
         grp.add(dome);
+        extraSignY = 6.0;
       } else if (b.id === "royal_mall") {
         const gem = new THREE.Mesh(
           new THREE.OctahedronGeometry(2.3),
           new THREE.MeshStandardMaterial({ color: 0x38bdf8, emissive: 0x0284c7, emissiveIntensity: 0.45, metalness: 0.3, roughness: 0.15 })
         );
-        gem.position.y = wallH + 3.0;
+        gem.position.y = wallH + 2.9;
         gem.castShadow = true;
         grp.add(gem);
+        extraSignY = 6.0;
+      } else if (b.civicKind === "school") {
+        const tower = new THREE.Mesh(
+          new THREE.BoxGeometry(4.2, 3.6, 4.2),
+          new THREE.MeshStandardMaterial({ color: 0xfff7ed, roughness: 0.6 })
+        );
+        tower.position.y = wallH + 2.8;
+        tower.castShadow = true;
+        const spire = new THREE.Mesh(
+          new THREE.ConeGeometry(3.2, 2.8, 4),
+          new THREE.MeshStandardMaterial({ color: 0xea580c, roughness: 0.5 })
+        );
+        spire.rotation.y = Math.PI / 4;
+        spire.position.y = wallH + 5.8;
+        const clock = new THREE.Mesh(
+          new THREE.CylinderGeometry(1.1, 1.1, 0.3, 16),
+          new THREE.MeshStandardMaterial({ color: 0xfef08a, emissive: 0xfacc15, emissiveIntensity: 0.35 })
+        );
+        clock.rotation.x = Math.PI / 2;
+        clock.position.set(0, wallH + 3.0, 2.2);
+        grp.add(tower, spire, clock);
+        extraSignY = 8.3;
+      } else if (b.civicKind === "college") {
+        const dome = new THREE.Mesh(
+          new THREE.SphereGeometry(4.2, 20, 14, 0, Math.PI * 2, 0, Math.PI / 2),
+          new THREE.MeshStandardMaterial({ color: 0x1e40af, roughness: 0.4 })
+        );
+        dome.position.y = wallH + 1.25;
+        dome.castShadow = true;
+        grp.add(dome);
+        const colMat = new THREE.MeshStandardMaterial({ color: 0xf8fafc, roughness: 0.5 });
+        [-7.5, -4.5, 4.5, 7.5].forEach((cxOff) => {
+          const col = new THREE.Mesh(new THREE.CylinderGeometry(0.42, 0.48, wallH, 10), colMat);
+          col.position.set(cxOff, wallH / 2, bd / 2 + 0.55);
+          col.castShadow = true;
+          grp.add(col);
+        });
+        extraSignY = 6.8;
+      } else if (b.civicKind === "hospital") {
+        const redMat = new THREE.MeshStandardMaterial({ color: 0xef4444, emissive: 0xdc2626, emissiveIntensity: 0.4 });
+        const crossH = new THREE.Mesh(new THREE.BoxGeometry(4.6, 1.1, 1.3), redMat);
+        crossH.position.y = wallH + 2.2;
+        const crossV = new THREE.Mesh(new THREE.BoxGeometry(1.3, 4.6, 1.3), redMat);
+        crossV.position.y = wallH + 2.2;
+        grp.add(crossH, crossV);
+        extraSignY = 6.2;
       }
 
       // Windows on front (+Z)
       const winMat = new THREE.MeshStandardMaterial({ color: 0xbae6fd, emissive: 0x38bdf8, emissiveIntensity: 0.25 });
-      const winGeo = new THREE.BoxGeometry(3.2, 2.4, 0.25);
+      const winW = isHouse ? 2.4 : 3.2;
+      const winGeo = new THREE.BoxGeometry(winW, 2.0, 0.25);
       const wL = new THREE.Mesh(winGeo, winMat);
-      wL.position.set(-bw * 0.28, 3.3, bd / 2 + 0.08);
+      wL.position.set(-bw * 0.28, wallH * 0.54, bd / 2 + 0.08);
       const wR = new THREE.Mesh(winGeo, winMat);
-      wR.position.set(bw * 0.28, 3.3, bd / 2 + 0.08);
+      wR.position.set(bw * 0.28, wallH * 0.54, bd / 2 + 0.08);
       grp.add(wL, wR);
 
       // Front Door
       const doorOffsetX = (b.doorX - (b.x + b.w / 2)) * SCALE;
       const door = new THREE.Mesh(
-        new THREE.BoxGeometry(3.2, 4.0, 0.3),
+        new THREE.BoxGeometry(2.8, 3.6, 0.3),
         new THREE.MeshStandardMaterial({ color: 0x78350f, roughness: 0.7 })
       );
-      door.position.set(doorOffsetX, 2.0, bd / 2 + 0.1);
+      door.position.set(doorOffsetX, 1.8, bd / 2 + 0.1);
       grp.add(door);
 
-      // Shop Awning
-      const awning = new THREE.Mesh(
-        new THREE.BoxGeometry(bw * 0.75, 0.45, 2.2),
-        new THREE.MeshStandardMaterial({ color: new THREE.Color(b.roofColor), roughness: 0.55 })
-      );
-      awning.position.set(0, 4.6, bd / 2 + 1.0);
-      awning.rotation.x = 0.25;
-      grp.add(awning);
+      // Awning (skip bulky awning on small houses for cleaner silhouette)
+      if (!isHouse) {
+        const awning = new THREE.Mesh(
+          new THREE.BoxGeometry(bw * 0.72, 0.45, 2.0),
+          new THREE.MeshStandardMaterial({ color: new THREE.Color(b.roofColor), roughness: 0.55 })
+        );
+        awning.position.set(0, 4.5, bd / 2 + 0.95);
+        awning.rotation.x = 0.25;
+        grp.add(awning);
+      }
 
       // Glowing Doormat
       const matMesh = new THREE.Mesh(
-        new THREE.CylinderGeometry(1.7, 1.7, 0.1, 20),
-        new THREE.MeshBasicMaterial({ color: 0xfbbf24, transparent: true, opacity: 0.65 })
+        new THREE.CylinderGeometry(isHouse ? 1.3 : 1.7, isHouse ? 1.3 : 1.7, 0.1, 18),
+        new THREE.MeshBasicMaterial({ color: isHouse ? 0xf472b6 : 0xfbbf24, transparent: true, opacity: 0.6 })
       );
-      matMesh.position.set(doorOffsetX, 0.09, bd / 2 + 1.35);
+      matMesh.position.set(doorOffsetX, 0.09, bd / 2 + 1.3);
       grp.add(matMesh);
 
       // Floating 3D Signboard
-      const sign = createSpriteLabel(`${b.icon} ${b.name[lastLang]}`, 10.5, 2.3, "rgba(255,255,255,0.96)", b.trimColor);
-      sign.position.set(0, wallH + (b.id === "gold_palace" || b.id === "royal_mall" ? 6.0 : 3.2), 0);
+      const sign = createSpriteLabel(
+        `${b.icon} ${b.name[lastLang]}`,
+        isHouse ? 6.6 : 10.8,
+        isHouse ? 1.45 : 2.35,
+        "rgba(255,255,255,0.96)",
+        b.trimColor
+      );
+      sign.position.set(0, wallH + extraSignY, 0);
       grp.add(sign);
       buildingSignSprites.push({ b, sprite: sign });
 
@@ -757,12 +818,13 @@ window.MayaWorld = (() => {
 
     // Trees (Lush Green + Pink Sakura Cherry Blossoms!)
     const treePositions = [
-      [140, 180, false], [560, 180, false], [650, 480, false], [880, 560, false], [920, 1080, false],
-      [1680, 560, false], [1690, 1080, false], [170, 560, false], [140, 1060, false], [640, 1100, false],
-      [820, 220, false], [1760, 220, false], [2430, 220, false], [2440, 560, false], [2450, 1080, false],
-      [620, 1360, false], [1900, 1360, false],
-      // Pink Cherry Blossom Garden
-      [1830, 990, true], [2020, 1010, true], [1840, 1140, true], [2010, 1150, true]
+      [180, 200, false], [1100, 190, false], [1680, 190, false], [2240, 190, false], [3080, 190, false],
+      [340, 560, false], [1200, 560, false], [1730, 560, false], [2280, 560, false], [2920, 560, false],
+      [1330, 810, false], [2060, 810, false], [1330, 1100, false], [2060, 1100, false],
+      [1080, 980, false], [680, 980, false], [190, 1450, false], [1160, 1450, false],
+      [1680, 1450, false], [2250, 1450, false], [3040, 1450, false],
+      // Pink Cherry Blossom Garden (East)
+      [3080, 920, true], [3280, 940, true], [3090, 1120, true], [3270, 1130, true]
     ];
     const trunkMat = new THREE.MeshStandardMaterial({ color: 0x78350f, roughness: 0.9 });
     const leafMat1 = new THREE.MeshStandardMaterial({ color: 0x22c55e, roughness: 0.8 });
@@ -789,8 +851,8 @@ window.MayaWorld = (() => {
     const lampMat = new THREE.MeshStandardMaterial({ color: 0x334155, metalness: 0.6 });
     const bulbMat = new THREE.MeshStandardMaterial({ color: 0xfef08a, emissive: 0xfbbf24, emissiveIntensity: 0.9 });
     [
-      [1040, 705], [1560, 705], [1040, 1045], [1560, 1045],
-      [750, 340], [1850, 340], [750, 1290], [1850, 1290]
+      [1420, 825], [1980, 825], [1420, 1115], [1980, 1115],
+      [750, 700], [2600, 700], [750, 1580], [2600, 1580]
     ].forEach(([lx, ly]) => {
       const lGrp = new THREE.Group();
       lGrp.position.set(to3DX(lx), 0, to3DZ(ly));
@@ -805,7 +867,7 @@ window.MayaWorld = (() => {
 
     // Park Benches
     const benchMat = new THREE.MeshStandardMaterial({ color: 0xd97706, roughness: 0.7 });
-    [[1160, 740], [1440, 740], [1160, 1010], [1440, 1010]].forEach(([bx, by]) => {
+    [[1540, 860], [1860, 860], [1540, 1090], [1860, 1090]].forEach(([bx, by]) => {
       const bench = new THREE.Mesh(new THREE.BoxGeometry(2.8, 0.5, 1.0), benchMat);
       bench.position.set(to3DX(bx), 0.45, to3DZ(by));
       bench.castShadow = true;
@@ -824,7 +886,7 @@ window.MayaWorld = (() => {
 
     // Decorative Fluffy 3D Clouds
     const cloudMat = new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.85 });
-    for (let i = 0; i < 12; i++) {
+    for (let i = 0; i < 14; i++) {
       const cGrp = new THREE.Group();
       for (let j = 0; j < 3; j++) {
         const puff = new THREE.Mesh(new THREE.SphereGeometry(2.8 + (j === 1 ? 1.0 : 0), 10, 10), cloudMat);
@@ -832,7 +894,7 @@ window.MayaWorld = (() => {
         puff.scale.y = 0.65;
         cGrp.add(puff);
       }
-      cGrp.position.set(-120 + i * 24, 28 + (i % 3) * 4, -70 + (i % 5) * 32);
+      cGrp.position.set(-150 + i * 24, 30 + (i % 3) * 4, -90 + (i % 5) * 40);
       scene.add(cGrp);
       clouds.push(cGrp);
     }
@@ -850,13 +912,14 @@ window.MayaWorld = (() => {
     });
 
     const spots = [
-      [1080, 780, "coin"], [1100, 960, "coin"], [1510, 790, "coin"], [1490, 970, "coin"],
-      [1300, 680, "goldbar"], [1300, 1080, "coin"], [900, 880, "coin"], [720, 740, "coin"],
-      [1720, 875, "coin"], [1920, 960, "goldbar"], [1980, 1140, "coin"], [2200, 1080, "coin"],
-      [1020, 1250, "coin"], [1550, 1260, "goldbar"], [1860, 1260, "coin"], [760, 1250, "coin"],
-      [360, 1180, "coin"], [360, 560, "coin"], [640, 380, "coin"], [980, 380, "goldbar"],
-      [1580, 380, "coin"], [1920, 380, "coin"], [2190, 560, "goldbar"], [1040, 1410, "coin"],
-      [1640, 1410, "coin"], [2185, 1380, "goldbar"], [540, 1400, "coin"], [1300, 480, "coin"]
+      [1480, 900, "coin"], [1480, 1050, "coin"], [1920, 900, "coin"], [1920, 1050, "coin"],
+      [1700, 810, "goldbar"], [1700, 1160, "coin"], [1160, 1170, "coin"], [660, 725, "goldbar"],
+      [380, 725, "coin"], [380, 300, "coin"], [950, 300, "coin"], [1500, 300, "goldbar"],
+      [2100, 300, "coin"], [2650, 300, "coin"], [2580, 725, "goldbar"], [3000, 725, "coin"],
+      [3140, 1020, "goldbar"], [2800, 1170, "coin"], [2260, 1170, "coin"], [860, 1170, "coin"],
+      [380, 1170, "coin"], [380, 1615, "coin"], [980, 1615, "goldbar"], [1700, 1615, "coin"],
+      [2300, 1615, "coin"], [2850, 1615, "goldbar"], [1700, 1840, "coin"], [2600, 1840, "goldbar"],
+      [1420, 725, "coin"], [1970, 725, "coin"]
     ];
 
     spots.forEach(([x, y, kind], idx) => {
@@ -918,16 +981,16 @@ window.MayaWorld = (() => {
 
   function collidesWithWorld(nx, ny) {
     if (nx < 30 || nx > D.worldWidth - 30 || ny < 40 || ny > D.worldHeight - 30) return true;
-    const onPier1 = nx >= 1245 && nx <= 1355 && ny >= 1380 && ny <= 1570;
-    const onPier2 = nx >= 2130 && nx <= 2240 && ny >= 1380 && ny <= 1560;
-    if (ny > 1475 && !onPier1 && !onPier2) return true;
+    const onPier1 = nx >= 1645 && nx <= 1755 && ny >= 1765 && ny <= 1970;
+    const onPier2 = nx >= 2545 && nx <= 2655 && ny >= 1765 && ny <= 1970;
+    if (ny > 1865 && !onPier1 && !onPier2) return true;
 
     for (const b of D.buildings) {
       if (nx > b.x - 14 && nx < b.x + b.w + 14 && ny > b.y - 10 && ny < b.y + b.h + 12) {
         return true;
       }
     }
-    if (Math.hypot(nx - 1300, ny - 875) < 54) return true;
+    if (Math.hypot(nx - 1700, ny - 975) < 55) return true;
     return false;
   }
 
@@ -1102,13 +1165,13 @@ window.MayaWorld = (() => {
       }
     }
 
-    const speed = maya.baseSpeed * (maya.onCycle ? 1.26 : 1) * (speedBoostTimer > 0 ? 1.32 : 1);
+    const speed = maya.baseSpeed * (maya.onCycle ? 1.45 : 1) * (speedBoostTimer > 0 ? 1.25 : 1);
     maya.walking = !paused && (vx !== 0 || vy !== 0);
     if (maya.walking) {
-      maya.stepPhase += dt * (maya.onCycle ? 8.5 : 11);
+      maya.stepPhase += dt * (maya.onCycle ? 6.5 : 7.5);
       moveEntity(maya, vx * speed * dt, vy * speed * dt);
       const desiredRot = Math.atan2(vx, vy);
-      maya.rotY = lerpAngle(maya.rotY, desiredRot, Math.min(1, dt * 12));
+      maya.rotY = lerpAngle(maya.rotY, desiredRot, Math.min(1, dt * 10));
     }
 
     // Sync Maya & Cycle 3D transforms
@@ -1131,7 +1194,7 @@ window.MayaWorld = (() => {
       maya.rig.rightLegPivot.rotation.x = -0.65 - pedal;
 
       if (maya.walking) {
-        cycle.wheelAngle += dt * 5.8;
+        cycle.wheelAngle += dt * 4.0;
         cycle.frontWheel.rotation.x = cycle.wheelAngle;
         cycle.rearWheel.rotation.x = cycle.wheelAngle;
         cycle.crank.rotation.x = cycle.wheelAngle * 0.7;
@@ -1267,9 +1330,9 @@ window.MayaWorld = (() => {
       const r = wd.phase * 3.3;
       const y = 2.4 + Math.sin(wd.phase * Math.PI) * 1.8 - wd.phase * 1.9;
       wd.mesh.position.set(
-        to3DX(1300) + Math.cos(wd.angle) * r,
+        to3DX(1700) + Math.cos(wd.angle) * r,
         Math.max(0.45, y),
-        to3DZ(875) + Math.sin(wd.angle) * r
+        to3DZ(975) + Math.sin(wd.angle) * r
       );
     });
     if (lakeMesh) {
@@ -1277,7 +1340,7 @@ window.MayaWorld = (() => {
     }
     clouds.forEach((c) => {
       c.position.x += dt * 0.8;
-      if (c.position.x > 145) c.position.x = -145;
+      if (c.position.x > 185) c.position.x = -185;
     });
 
     // Smooth Third-Person Camera Update
