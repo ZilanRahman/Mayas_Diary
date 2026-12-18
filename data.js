@@ -20,7 +20,7 @@ window.MAYA_DATA = {
       resetBtn: "নতুন করে শুরু",
       badgesTitle: "অর্জন করা ব্যাজ 🏆",
       photosTitle: "তোলা ছবি ও স্মৃতির পাতা 📸",
-      controlsHint: "হাঁটতে WASD / Arrow Keys বা ক্লিক করো • সাইকেল চালাতে B চাপো • ক্যামেরা ঘোরাতে ড্র্যাগ ও জুম করো • E চেপে কথা বলো বা দোকানে ঢুকো"
+      controlsHint: "হাঁটতে WASD / Arrow Keys বা ক্লিক • B সাইকেল • F দরজা ও G জানালা খোলা-বন্ধ • E কথা বলো বা দোকানে ঢুকো"
     },
     en: {
       hudTitle: "Maya's 3D Golden Society",
@@ -39,7 +39,7 @@ window.MAYA_DATA = {
       resetBtn: "Reset Game",
       badgesTitle: "Earned Badges 🏆",
       photosTitle: "Saved Memory Photos 📸",
-      controlsHint: "Walk with WASD / Arrow Keys or Click ground • Press B to ride bicycle • Drag to orbit 3D camera • Press E to talk or enter shops"
+      controlsHint: "Walk WASD / Click • B Cycle • F Door & G Window Open/Close • Drag 3D Camera • E Interact"
     }
   },
 

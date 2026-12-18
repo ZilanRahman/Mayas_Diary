@@ -229,6 +229,47 @@ button:disabled {
   box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
 }
 
+.house-controls[hidden] {
+  display: none;
+}
+
+.house-controls {
+  position: absolute;
+  bottom: 124px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  z-index: 16;
+}
+
+.house-ctrl-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 15px;
+  border-radius: 999px;
+  background: rgba(255, 252, 247, 0.96);
+  border: 2px solid #f4c668;
+  color: var(--ink);
+  font-weight: 700;
+  font-size: 0.86rem;
+  box-shadow: 0 8px 20px rgba(43, 29, 38, 0.18);
+}
+
+.house-ctrl-btn.is-open {
+  background: linear-gradient(135deg, #fef3c7, #fce7f3);
+  border-color: var(--rose);
+  color: var(--rose-dark);
+}
+
+.key-cap.dark {
+  background: #fde68a;
+  border-color: #f59e0b;
+  color: #451a03;
+}
+
 .interact-pill[hidden] {
   display: none;
 }

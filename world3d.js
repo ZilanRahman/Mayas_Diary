@@ -71,6 +71,7 @@ window.MayaWorld = (() => {
   };
 
   const friendStates = {};
+  const houseStates = {};
   const pickups = [];
   const sparkles = [];
   const waterDrops = [];
@@ -82,6 +83,10 @@ window.MayaWorld = (() => {
   let currentPrompt = null;
   let currentZoneId = "park";
   let lastLang = "bn";
+  let activeHouseId = null;
+  let lastHouseUiSig = "";
+
+  const isEnterable = (b) => b.type === "house" || b.id === "maya_house";
 
   function makeLabelTexture(text, bgColor = "rgba(255,255,255,0.94)", borderColor = "#f59e0b", textColor = "#2b1d26") {
     const c = document.createElement("canvas");
@@ -664,154 +669,313 @@ window.MayaWorld = (() => {
       const cx = to3DX(b.x + b.w / 2);
       const cz = to3DZ(b.y + b.h / 2);
       const isHouse = b.type === "house";
-      const wallH = isHouse ? 4.8 : (b.civicKind ? 7.2 : 6.2);
+      const enterable = isEnterable(b);
+      const wallH = isHouse ? 5.0 : (b.civicKind ? 7.2 : 6.2);
 
       const grp = new THREE.Group();
       grp.position.set(cx, 0, cz);
 
-      // Main Building Body
-      const wall = new THREE.Mesh(
-        new THREE.BoxGeometry(bw, wallH, bd),
-        new THREE.MeshStandardMaterial({ color: new THREE.Color(b.wallColor), roughness: 0.7 })
-      );
-      wall.position.y = wallH / 2;
-      wall.castShadow = true;
-      wall.receiveShadow = true;
-      grp.add(wall);
-
-      // Trim Base
-      const baseTrim = new THREE.Mesh(
-        new THREE.BoxGeometry(bw + 0.4, 0.65, bd + 0.4),
-        new THREE.MeshStandardMaterial({ color: new THREE.Color(b.trimColor), roughness: 0.45 })
-      );
-      baseTrim.position.y = 0.32;
-      grp.add(baseTrim);
-
-      // Roof
-      const roof = new THREE.Mesh(
-        new THREE.BoxGeometry(bw + 1.2, 1.3, bd + 1.2),
-        new THREE.MeshStandardMaterial({ color: new THREE.Color(b.roofColor), roughness: 0.5 })
-      );
-      roof.position.y = wallH + 0.65;
-      roof.castShadow = true;
-      grp.add(roof);
-
-      // Special Landmarks (Gold Dome, Diamond, School Clock Tower, College Dome, Hospital Red Cross)
-      let extraSignY = 3.1;
-      if (b.id === "gold_palace") {
-        const dome = new THREE.Mesh(
-          new THREE.SphereGeometry(3.4, 20, 14, 0, Math.PI * 2, 0, Math.PI / 2),
-          new THREE.MeshStandardMaterial({ color: 0xfde047, emissive: 0xd97706, emissiveIntensity: 0.35, metalness: 0.4, roughness: 0.2 })
-        );
-        dome.position.y = wallH + 1.25;
-        dome.castShadow = true;
-        grp.add(dome);
-        extraSignY = 6.0;
-      } else if (b.id === "royal_mall") {
-        const gem = new THREE.Mesh(
-          new THREE.OctahedronGeometry(2.3),
-          new THREE.MeshStandardMaterial({ color: 0x38bdf8, emissive: 0x0284c7, emissiveIntensity: 0.45, metalness: 0.3, roughness: 0.15 })
-        );
-        gem.position.y = wallH + 2.9;
-        gem.castShadow = true;
-        grp.add(gem);
-        extraSignY = 6.0;
-      } else if (b.civicKind === "school") {
-        const tower = new THREE.Mesh(
-          new THREE.BoxGeometry(4.2, 3.6, 4.2),
-          new THREE.MeshStandardMaterial({ color: 0xfff7ed, roughness: 0.6 })
-        );
-        tower.position.y = wallH + 2.8;
-        tower.castShadow = true;
-        const spire = new THREE.Mesh(
-          new THREE.ConeGeometry(3.2, 2.8, 4),
-          new THREE.MeshStandardMaterial({ color: 0xea580c, roughness: 0.5 })
-        );
-        spire.rotation.y = Math.PI / 4;
-        spire.position.y = wallH + 5.8;
-        const clock = new THREE.Mesh(
-          new THREE.CylinderGeometry(1.1, 1.1, 0.3, 16),
-          new THREE.MeshStandardMaterial({ color: 0xfef08a, emissive: 0xfacc15, emissiveIntensity: 0.35 })
-        );
-        clock.rotation.x = Math.PI / 2;
-        clock.position.set(0, wallH + 3.0, 2.2);
-        grp.add(tower, spire, clock);
-        extraSignY = 8.3;
-      } else if (b.civicKind === "college") {
-        const dome = new THREE.Mesh(
-          new THREE.SphereGeometry(4.2, 20, 14, 0, Math.PI * 2, 0, Math.PI / 2),
-          new THREE.MeshStandardMaterial({ color: 0x1e40af, roughness: 0.4 })
-        );
-        dome.position.y = wallH + 1.25;
-        dome.castShadow = true;
-        grp.add(dome);
-        const colMat = new THREE.MeshStandardMaterial({ color: 0xf8fafc, roughness: 0.5 });
-        [-7.5, -4.5, 4.5, 7.5].forEach((cxOff) => {
-          const col = new THREE.Mesh(new THREE.CylinderGeometry(0.42, 0.48, wallH, 10), colMat);
-          col.position.set(cxOff, wallH / 2, bd / 2 + 0.55);
-          col.castShadow = true;
-          grp.add(col);
-        });
-        extraSignY = 6.8;
-      } else if (b.civicKind === "hospital") {
-        const redMat = new THREE.MeshStandardMaterial({ color: 0xef4444, emissive: 0xdc2626, emissiveIntensity: 0.4 });
-        const crossH = new THREE.Mesh(new THREE.BoxGeometry(4.6, 1.1, 1.3), redMat);
-        crossH.position.y = wallH + 2.2;
-        const crossV = new THREE.Mesh(new THREE.BoxGeometry(1.3, 4.6, 1.3), redMat);
-        crossV.position.y = wallH + 2.2;
-        grp.add(crossH, crossV);
-        extraSignY = 6.2;
-      }
-
-      // Windows on front (+Z)
-      const winMat = new THREE.MeshStandardMaterial({ color: 0xbae6fd, emissive: 0x38bdf8, emissiveIntensity: 0.25 });
-      const winW = isHouse ? 2.4 : 3.2;
-      const winGeo = new THREE.BoxGeometry(winW, 2.0, 0.25);
-      const wL = new THREE.Mesh(winGeo, winMat);
-      wL.position.set(-bw * 0.28, wallH * 0.54, bd / 2 + 0.08);
-      const wR = new THREE.Mesh(winGeo, winMat);
-      wR.position.set(bw * 0.28, wallH * 0.54, bd / 2 + 0.08);
-      grp.add(wL, wR);
-
-      // Front Door
+      const wallMat = new THREE.MeshStandardMaterial({ color: new THREE.Color(b.wallColor), roughness: 0.7 });
+      const trimMat = new THREE.MeshStandardMaterial({ color: new THREE.Color(b.trimColor), roughness: 0.45 });
+      const roofMat = new THREE.MeshStandardMaterial({ color: new THREE.Color(b.roofColor), roughness: 0.5 });
       const doorOffsetX = (b.doorX - (b.x + b.w / 2)) * SCALE;
-      const door = new THREE.Mesh(
-        new THREE.BoxGeometry(2.8, 3.6, 0.3),
-        new THREE.MeshStandardMaterial({ color: 0x78350f, roughness: 0.7 })
-      );
-      door.position.set(doorOffsetX, 1.8, bd / 2 + 0.1);
-      grp.add(door);
 
-      // Awning (skip bulky awning on small houses for cleaner silhouette)
-      if (!isHouse) {
-        const awning = new THREE.Mesh(
-          new THREE.BoxGeometry(bw * 0.72, 0.45, 2.0),
-          new THREE.MeshStandardMaterial({ color: new THREE.Color(b.roofColor), roughness: 0.55 })
+      if (enterable) {
+        // Hollow 3D House with Furnished Interior, Hinged Door & Hinged Windows
+        const wt = 0.42;
+        const winW = 2.4;
+        const winCX = bw * 0.29;
+        const doorW = 3.0;
+        const doorH = 3.6;
+        const winBottom = 1.4;
+        const winTop = 3.6;
+
+        // Interior Floor & Cozy Rug
+        const floor = new THREE.Mesh(
+          new THREE.BoxGeometry(bw - wt, 0.14, bd - wt),
+          new THREE.MeshStandardMaterial({ color: 0xfef3c7, roughness: 0.85 })
         );
+        floor.position.y = 0.08;
+        floor.receiveShadow = true;
+        grp.add(floor);
+
+        const rug = new THREE.Mesh(
+          new THREE.BoxGeometry(bw * 0.48, 0.06, bd * 0.44),
+          new THREE.MeshStandardMaterial({ color: new THREE.Color(b.roofColor), roughness: 0.9 })
+        );
+        rug.position.set(0, 0.17, 0.4);
+        rug.receiveShadow = true;
+        grp.add(rug);
+
+        // Interior Furniture (Sofa/Bed, Side Table + Golden Lamp, Wall Art)
+        const woodIntMat = new THREE.MeshStandardMaterial({ color: 0x92400e, roughness: 0.7 });
+        const cushionMat = new THREE.MeshStandardMaterial({ color: new THREE.Color(b.trimColor), roughness: 0.65 });
+        const sofaBase = new THREE.Mesh(new THREE.BoxGeometry(4.2, 0.7, 2.0), woodIntMat);
+        sofaBase.position.set(-bw * 0.24, 0.5, -bd * 0.26);
+        sofaBase.castShadow = true;
+        const sofaBack = new THREE.Mesh(new THREE.BoxGeometry(4.2, 1.1, 0.45), cushionMat);
+        sofaBack.position.set(-bw * 0.24, 1.1, -bd * 0.26 - 0.78);
+        const pillow = new THREE.Mesh(new THREE.BoxGeometry(1.4, 0.45, 0.9), new THREE.MeshStandardMaterial({ color: 0xffffff }));
+        pillow.position.set(-bw * 0.24 - 1.0, 1.0, -bd * 0.26);
+        grp.add(sofaBase, sofaBack, pillow);
+
+        const table = new THREE.Mesh(new THREE.BoxGeometry(2.2, 1.1, 1.6), woodIntMat);
+        table.position.set(bw * 0.25, 0.7, -bd * 0.26);
+        table.castShadow = true;
+        const lampShade = new THREE.Mesh(
+          new THREE.ConeGeometry(0.55, 0.7, 10),
+          new THREE.MeshStandardMaterial({ color: 0xfde047, emissive: 0xf59e0b, emissiveIntensity: 0.45 })
+        );
+        lampShade.position.set(bw * 0.25, 1.75, -bd * 0.26);
+        grp.add(table, lampShade);
+
+        const painting = new THREE.Mesh(
+          new THREE.BoxGeometry(2.8, 1.6, 0.12),
+          new THREE.MeshStandardMaterial({ color: 0xfde68a, emissive: 0xf59e0b, emissiveIntensity: 0.15 })
+        );
+        painting.position.set(0, 3.0, -bd / 2 + wt + 0.08);
+        grp.add(painting);
+
+        // Back, Left & Right Solid Walls
+        const backWall = new THREE.Mesh(new THREE.BoxGeometry(bw, wallH, wt), wallMat);
+        backWall.position.set(0, wallH / 2, -bd / 2 + wt / 2);
+        backWall.castShadow = true;
+        backWall.receiveShadow = true;
+
+        const leftWall = new THREE.Mesh(new THREE.BoxGeometry(wt, wallH, bd), wallMat);
+        leftWall.position.set(-bw / 2 + wt / 2, wallH / 2, 0);
+        leftWall.castShadow = true;
+        leftWall.receiveShadow = true;
+
+        const rightWall = new THREE.Mesh(new THREE.BoxGeometry(wt, wallH, bd), wallMat);
+        rightWall.position.set(bw / 2 - wt / 2, wallH / 2, 0);
+        rightWall.castShadow = true;
+        rightWall.receiveShadow = true;
+        grp.add(backWall, leftWall, rightWall);
+
+        // Front Wall Cutout Pieces (Real openings for Door & 2 Windows!)
+        const fz = bd / 2 - wt / 2;
+        const addFrontSeg = (xStart, xEnd, yStart, yEnd) => {
+          const sw = xEnd - xStart;
+          const sh = yEnd - yStart;
+          if (sw <= 0.05 || sh <= 0.05) return;
+          const seg = new THREE.Mesh(new THREE.BoxGeometry(sw, sh, wt), wallMat);
+          seg.position.set((xStart + xEnd) / 2, (yStart + yEnd) / 2, fz);
+          seg.castShadow = true;
+          seg.receiveShadow = true;
+          grp.add(seg);
+        };
+        const halfW = bw / 2;
+        const lWinL = -winCX - winW / 2;
+        const lWinR = -winCX + winW / 2;
+        const rWinL = winCX - winW / 2;
+        const rWinR = winCX + winW / 2;
+        const dL = doorOffsetX - doorW / 2;
+        const dR = doorOffsetX + doorW / 2;
+
+        addFrontSeg(-halfW, lWinL, 0, winTop);
+        addFrontSeg(lWinL, lWinR, 0, winBottom);
+        addFrontSeg(lWinR, dL, 0, winTop);
+        addFrontSeg(dR, rWinL, 0, winTop);
+        addFrontSeg(rWinL, rWinR, 0, winBottom);
+        addFrontSeg(rWinR, halfW, 0, winTop);
+        addFrontSeg(-halfW, halfW, winTop, wallH);
+
+        // Hinged 3D Front Door
+        const doorPivot = new THREE.Group();
+        doorPivot.position.set(dL, 0, fz);
+        const doorMesh = new THREE.Mesh(
+          new THREE.BoxGeometry(doorW, doorH, 0.2),
+          new THREE.MeshStandardMaterial({ color: 0x78350f, roughness: 0.65 })
+        );
+        doorMesh.position.set(doorW / 2, doorH / 2, 0);
+        doorMesh.castShadow = true;
+        const knob = new THREE.Mesh(
+          new THREE.SphereGeometry(0.14, 8, 8),
+          new THREE.MeshStandardMaterial({ color: 0xfde047, emissive: 0xf59e0b, emissiveIntensity: 0.4 })
+        );
+        knob.position.set(doorW - 0.35, 1.75, 0.14);
+        doorPivot.add(doorMesh, knob);
+        grp.add(doorPivot);
+
+        // Hinged 3D Left & Right Windows
+        const glassMat = new THREE.MeshStandardMaterial({
+          color: 0xbae6fd,
+          emissive: 0x38bdf8,
+          emissiveIntensity: 0.2,
+          transparent: true,
+          opacity: 0.72,
+          roughness: 0.15
+        });
+        const frameWinMat = new THREE.MeshStandardMaterial({ color: 0x92400e, roughness: 0.6 });
+
+        const makeHingedWindow = (hingeX, dirSign) => {
+          const piv = new THREE.Group();
+          piv.position.set(hingeX, (winBottom + winTop) / 2, fz + 0.08);
+          const pane = new THREE.Mesh(new THREE.BoxGeometry(winW, winTop - winBottom, 0.12), glassMat);
+          pane.position.x = dirSign * (winW / 2);
+          const barH = new THREE.Mesh(new THREE.BoxGeometry(winW + 0.1, 0.12, 0.16), frameWinMat);
+          barH.position.x = dirSign * (winW / 2);
+          const barV = new THREE.Mesh(new THREE.BoxGeometry(0.12, winTop - winBottom, 0.16), frameWinMat);
+          barV.position.x = dirSign * (winW / 2);
+          piv.add(pane, barH, barV);
+          grp.add(piv);
+          return piv;
+        };
+        const winLPivot = makeHingedWindow(lWinL, 1);
+        const winRPivot = makeHingedWindow(rWinR, -1);
+
+        // Trim Base
+        const baseTrim = new THREE.Mesh(new THREE.BoxGeometry(bw + 0.4, 0.5, bd + 0.4), trimMat);
+        baseTrim.position.y = 0.25;
+        grp.add(baseTrim);
+
+        // Roof Group (hides smoothly when Maya walks inside!)
+        const roofGroup = new THREE.Group();
+        const roof = new THREE.Mesh(new THREE.BoxGeometry(bw + 1.2, 1.3, bd + 1.2), roofMat);
+        roof.position.y = wallH + 0.65;
+        roof.castShadow = true;
+        roofGroup.add(roof);
+        grp.add(roofGroup);
+
+        // Signboard
+        const sign = createSpriteLabel(
+          `${b.icon} ${b.name[lastLang]}`,
+          isHouse ? 6.6 : 10.8,
+          isHouse ? 1.45 : 2.35,
+          "rgba(255,255,255,0.96)",
+          b.trimColor
+        );
+        sign.position.set(0, wallH + 3.1, 0);
+        grp.add(sign);
+        buildingSignSprites.push({ b, sprite: sign });
+
+        // Glowing Doormat
+        const matMesh = new THREE.Mesh(
+          new THREE.CylinderGeometry(isHouse ? 1.3 : 1.7, isHouse ? 1.3 : 1.7, 0.1, 18),
+          new THREE.MeshBasicMaterial({ color: isHouse ? 0xf472b6 : 0xfbbf24, transparent: true, opacity: 0.6 })
+        );
+        matMesh.position.set(doorOffsetX, 0.09, bd / 2 + 1.3);
+        grp.add(matMesh);
+
+        houseStates[b.id] = {
+          b,
+          doorOpen: false,
+          winOpen: false,
+          doorAngle: 0,
+          winAngle: 0,
+          doorPivot,
+          winLPivot,
+          winRPivot,
+          roofGroup,
+          sign
+        };
+      } else {
+        // Non-enterable Shops & Civic Landmarks
+        const wall = new THREE.Mesh(new THREE.BoxGeometry(bw, wallH, bd), wallMat);
+        wall.position.y = wallH / 2;
+        wall.castShadow = true;
+        wall.receiveShadow = true;
+        grp.add(wall);
+
+        const baseTrim = new THREE.Mesh(new THREE.BoxGeometry(bw + 0.4, 0.65, bd + 0.4), trimMat);
+        baseTrim.position.y = 0.32;
+        grp.add(baseTrim);
+
+        const roof = new THREE.Mesh(new THREE.BoxGeometry(bw + 1.2, 1.3, bd + 1.2), roofMat);
+        roof.position.y = wallH + 0.65;
+        roof.castShadow = true;
+        grp.add(roof);
+
+        let extraSignY = 3.1;
+        if (b.id === "gold_palace") {
+          const dome = new THREE.Mesh(
+            new THREE.SphereGeometry(3.4, 20, 14, 0, Math.PI * 2, 0, Math.PI / 2),
+            new THREE.MeshStandardMaterial({ color: 0xfde047, emissive: 0xd97706, emissiveIntensity: 0.35, metalness: 0.4, roughness: 0.2 })
+          );
+          dome.position.y = wallH + 1.25;
+          dome.castShadow = true;
+          grp.add(dome);
+          extraSignY = 6.0;
+        } else if (b.id === "royal_mall") {
+          const gem = new THREE.Mesh(
+            new THREE.OctahedronGeometry(2.3),
+            new THREE.MeshStandardMaterial({ color: 0x38bdf8, emissive: 0x0284c7, emissiveIntensity: 0.45, metalness: 0.3, roughness: 0.15 })
+          );
+          gem.position.y = wallH + 2.9;
+          gem.castShadow = true;
+          grp.add(gem);
+          extraSignY = 6.0;
+        } else if (b.civicKind === "school") {
+          const tower = new THREE.Mesh(new THREE.BoxGeometry(4.2, 3.6, 4.2), new THREE.MeshStandardMaterial({ color: 0xfff7ed, roughness: 0.6 }));
+          tower.position.y = wallH + 2.8;
+          tower.castShadow = true;
+          const spire = new THREE.Mesh(new THREE.ConeGeometry(3.2, 2.8, 4), new THREE.MeshStandardMaterial({ color: 0xea580c, roughness: 0.5 }));
+          spire.rotation.y = Math.PI / 4;
+          spire.position.y = wallH + 5.8;
+          const clock = new THREE.Mesh(new THREE.CylinderGeometry(1.1, 1.1, 0.3, 16), new THREE.MeshStandardMaterial({ color: 0xfef08a, emissive: 0xfacc15, emissiveIntensity: 0.35 }));
+          clock.rotation.x = Math.PI / 2;
+          clock.position.set(0, wallH + 3.0, 2.2);
+          grp.add(tower, spire, clock);
+          extraSignY = 8.3;
+        } else if (b.civicKind === "college") {
+          const dome = new THREE.Mesh(new THREE.SphereGeometry(4.2, 20, 14, 0, Math.PI * 2, 0, Math.PI / 2), new THREE.MeshStandardMaterial({ color: 0x1e40af, roughness: 0.4 }));
+          dome.position.y = wallH + 1.25;
+          dome.castShadow = true;
+          grp.add(dome);
+          const colMat = new THREE.MeshStandardMaterial({ color: 0xf8fafc, roughness: 0.5 });
+          [-7.5, -4.5, 4.5, 7.5].forEach((cxOff) => {
+            const col = new THREE.Mesh(new THREE.CylinderGeometry(0.42, 0.48, wallH, 10), colMat);
+            col.position.set(cxOff, wallH / 2, bd / 2 + 0.55);
+            col.castShadow = true;
+            grp.add(col);
+          });
+          extraSignY = 6.8;
+        } else if (b.civicKind === "hospital") {
+          const redMat = new THREE.MeshStandardMaterial({ color: 0xef4444, emissive: 0xdc2626, emissiveIntensity: 0.4 });
+          const crossH = new THREE.Mesh(new THREE.BoxGeometry(4.6, 1.1, 1.3), redMat);
+          crossH.position.y = wallH + 2.2;
+          const crossV = new THREE.Mesh(new THREE.BoxGeometry(1.3, 4.6, 1.3), redMat);
+          crossV.position.y = wallH + 2.2;
+          grp.add(crossH, crossV);
+          extraSignY = 6.2;
+        }
+
+        const winMat = new THREE.MeshStandardMaterial({ color: 0xbae6fd, emissive: 0x38bdf8, emissiveIntensity: 0.25 });
+        const winGeo = new THREE.BoxGeometry(3.2, 2.0, 0.25);
+        const wL = new THREE.Mesh(winGeo, winMat);
+        wL.position.set(-bw * 0.28, wallH * 0.54, bd / 2 + 0.08);
+        const wR = new THREE.Mesh(winGeo, winMat);
+        wR.position.set(bw * 0.28, wallH * 0.54, bd / 2 + 0.08);
+        grp.add(wL, wR);
+
+        const door = new THREE.Mesh(new THREE.BoxGeometry(2.8, 3.6, 0.3), new THREE.MeshStandardMaterial({ color: 0x78350f, roughness: 0.7 }));
+        door.position.set(doorOffsetX, 1.8, bd / 2 + 0.1);
+        grp.add(door);
+
+        const awning = new THREE.Mesh(new THREE.BoxGeometry(bw * 0.72, 0.45, 2.0), roofMat);
         awning.position.set(0, 4.5, bd / 2 + 0.95);
         awning.rotation.x = 0.25;
         grp.add(awning);
+
+        const matMesh = new THREE.Mesh(
+          new THREE.CylinderGeometry(1.7, 1.7, 0.1, 18),
+          new THREE.MeshBasicMaterial({ color: 0xfbbf24, transparent: true, opacity: 0.6 })
+        );
+        matMesh.position.set(doorOffsetX, 0.09, bd / 2 + 1.3);
+        grp.add(matMesh);
+
+        const sign = createSpriteLabel(
+          `${b.icon} ${b.name[lastLang]}`,
+          10.8,
+          2.35,
+          "rgba(255,255,255,0.96)",
+          b.trimColor
+        );
+        sign.position.set(0, wallH + extraSignY, 0);
+        grp.add(sign);
+        buildingSignSprites.push({ b, sprite: sign });
       }
-
-      // Glowing Doormat
-      const matMesh = new THREE.Mesh(
-        new THREE.CylinderGeometry(isHouse ? 1.3 : 1.7, isHouse ? 1.3 : 1.7, 0.1, 18),
-        new THREE.MeshBasicMaterial({ color: isHouse ? 0xf472b6 : 0xfbbf24, transparent: true, opacity: 0.6 })
-      );
-      matMesh.position.set(doorOffsetX, 0.09, bd / 2 + 1.3);
-      grp.add(matMesh);
-
-      // Floating 3D Signboard
-      const sign = createSpriteLabel(
-        `${b.icon} ${b.name[lastLang]}`,
-        isHouse ? 6.6 : 10.8,
-        isHouse ? 1.45 : 2.35,
-        "rgba(255,255,255,0.96)",
-        b.trimColor
-      );
-      sign.position.set(0, wallH + extraSignY, 0);
-      grp.add(sign);
-      buildingSignSprites.push({ b, sprite: sign });
 
       scene.add(grp);
     });
@@ -986,7 +1150,15 @@ window.MayaWorld = (() => {
     if (ny > 1865 && !onPier1 && !onPier2) return true;
 
     for (const b of D.buildings) {
-      if (nx > b.x - 14 && nx < b.x + b.w + 14 && ny > b.y - 10 && ny < b.y + b.h + 12) {
+      if (isEnterable(b)) {
+        const hs = houseStates[b.id];
+        const inOuter = nx > b.x - 10 && nx < b.x + b.w + 10 && ny > b.y - 10 && ny < b.y + b.h + 10;
+        if (inOuter) {
+          const inRoom = nx > b.x + 14 && nx < b.x + b.w - 14 && ny > b.y + 14 && ny < b.y + b.h - 14;
+          const inDoorway = hs && hs.doorOpen && Math.abs(nx - b.doorX) < 12 && ny >= b.y + b.h - 18 && ny <= b.y + b.h + 14;
+          if (!inRoom && !inDoorway) return true;
+        }
+      } else if (nx > b.x - 14 && nx < b.x + b.w + 14 && ny > b.y - 10 && ny < b.y + b.h + 12) {
         return true;
       }
     }
@@ -1055,6 +1227,14 @@ window.MayaWorld = (() => {
       if (k === "b") {
         e.preventDefault();
         toggleCycle();
+      }
+      if (k === "f" && activeHouseId) {
+        e.preventDefault();
+        toggleHouseDoor(activeHouseId);
+      }
+      if (k === "g" && activeHouseId) {
+        e.preventDefault();
+        toggleHouseWindow(activeHouseId);
       }
       if ((k === "e" || e.key === " ") && currentPrompt) {
         e.preventDefault();
@@ -1343,11 +1523,60 @@ window.MayaWorld = (() => {
       if (c.position.x > 185) c.position.x = -185;
     });
 
-    // Smooth Third-Person Camera Update
+    // Smoothly animate 3D Doors, Windows & Interior Roof Reveal
+    let insideHouse = null;
+    let nearestHouse = null;
+    let nearestHouseDist = 88;
+
+    Object.values(houseStates).forEach((hs) => {
+      const b = hs.b;
+      const targetDoor = hs.doorOpen ? Math.PI * 0.52 : 0;
+      const targetWin = hs.winOpen ? Math.PI * 0.62 : 0;
+      hs.doorAngle += (targetDoor - hs.doorAngle) * Math.min(1, dt * 10);
+      hs.winAngle += (targetWin - hs.winAngle) * Math.min(1, dt * 10);
+      hs.doorPivot.rotation.y = hs.doorAngle;
+      hs.winLPivot.rotation.y = -hs.winAngle;
+      hs.winRPivot.rotation.y = hs.winAngle;
+
+      const isInside = maya.x > b.x + 8 && maya.x < b.x + b.w - 8 && maya.y > b.y + 8 && maya.y < b.y + b.h - 4;
+      hs.roofGroup.visible = !isInside;
+      hs.sign.visible = !isInside;
+      if (isInside) {
+        insideHouse = hs;
+        if (maya.onCycle) toggleCycle(false);
+      }
+      const distDoor = Math.hypot(maya.x - b.doorX, maya.y - b.doorY);
+      if (distDoor < nearestHouseDist) {
+        nearestHouseDist = distDoor;
+        nearestHouse = hs;
+      }
+    });
+
+    const curHouse = insideHouse || nearestHouse;
+    activeHouseId = curHouse ? curHouse.b.id : null;
+    const houseUiSig = curHouse
+      ? `${curHouse.b.id}|${curHouse.doorOpen}|${curHouse.winOpen}|${Boolean(insideHouse)}`
+      : "";
+    if (houseUiSig !== lastHouseUiSig) {
+      lastHouseUiSig = houseUiSig;
+      if (callbacks.onHouseNearby) {
+        callbacks.onHouseNearby(curHouse ? {
+          id: curHouse.b.id,
+          name: curHouse.b.name,
+          doorOpen: curHouse.doorOpen,
+          winOpen: curHouse.winOpen,
+          inside: Boolean(insideHouse)
+        } : null);
+      }
+    }
+
+    // Smooth Third-Person Camera Update (gently zooms inside houses!)
+    const effectiveDist = insideHouse ? Math.min(camDist, 14.5) : camDist;
+    const effectivePitch = insideHouse ? Math.max(camPitch, 0.72) : camPitch;
     const targetLook = new THREE.Vector3(to3DX(maya.x), 2.1, to3DZ(maya.y));
     camLook.lerp(targetLook, Math.min(1, dt * 8));
-    const horiz = Math.cos(camPitch) * camDist;
-    const vert = Math.sin(camPitch) * camDist;
+    const horiz = Math.cos(effectivePitch) * effectiveDist;
+    const vert = Math.sin(effectivePitch) * effectiveDist;
     camera.position.set(
       camLook.x + Math.sin(camYaw) * horiz,
       camLook.y + vert,
@@ -1517,5 +1746,35 @@ window.MayaWorld = (() => {
     return maya.onCycle;
   }
 
-  return { init, setDir, setPaused, boostSpeed, cycleCamera, toggleCycle, isOnCycle: () => maya.onCycle };
+  function toggleHouseDoor(houseId) {
+    const id = houseId || activeHouseId;
+    const hs = id ? houseStates[id] : null;
+    if (!hs) return null;
+    hs.doorOpen = !hs.doorOpen;
+    window.MayaAudio.door(hs.doorOpen);
+    addSparkles(hs.b.doorX, hs.b.doorY - 8, 0xfbbf24, 8);
+    return hs.doorOpen;
+  }
+
+  function toggleHouseWindow(houseId) {
+    const id = houseId || activeHouseId;
+    const hs = id ? houseStates[id] : null;
+    if (!hs) return null;
+    hs.winOpen = !hs.winOpen;
+    window.MayaAudio.windowLatch(hs.winOpen);
+    return hs.winOpen;
+  }
+
+  return {
+    init,
+    setDir,
+    setPaused,
+    boostSpeed,
+    cycleCamera,
+    toggleCycle,
+    toggleHouseDoor,
+    toggleHouseWindow,
+    getActiveHouseId: () => activeHouseId,
+    isOnCycle: () => maya.onCycle
+  };
 })();

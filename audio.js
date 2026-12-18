@@ -71,6 +71,14 @@ window.MayaAudio = (() => {
       tone(1567.98, 0.16, "sine", 0.13, 0.14);
       tone(2093.0, 0.2, "triangle", 0.08, 0.15);
     },
+    door(open) {
+      tone(open ? 320 : 440, 0.09, "triangle", 0.09, 0);
+      tone(open ? 480 : 280, 0.13, "sine", 0.09, 0.06);
+    },
+    windowLatch(open) {
+      tone(open ? 660 : 520, 0.08, "sine", 0.08, 0);
+      tone(open ? 880 : 410, 0.1, "triangle", 0.07, 0.045);
+    },
     fanfare() {
       [523.25, 659.25, 783.99, 1046.5].forEach((f, idx) => {
         tone(f, 0.18, "triangle", 0.11, idx * 0.08);

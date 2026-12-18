@@ -28,6 +28,7 @@
   let state = loadState();
   let currentShopId = null;
   let activePrompt = null;
+  let activeHouseInfo = null;
   let currentZone = D.zones[0];
 
   function loadState() {
@@ -120,7 +121,9 @@
   function renderHud() {
     document.getElementById("hud-gold").textContent = state.gold.toLocaleString();
     document.getElementById("hud-style").textContent = getStyleScore();
-    document.getElementById("hud-zone").textContent = `📍 ${t(currentZone.name)}`;
+    document.getElementById("hud-zone").textContent = activeHouseInfo && activeHouseInfo.inside
+      ? `📍 🏠 ${t(activeHouseInfo.name)} (${state.lang === "bn" ? "ভেতরে" : "Inside"})`
+      : `📍 ${t(currentZone.name)}`;
     document.getElementById("mini-avatar-box").innerHTML = window.MayaAvatar.render(state.equipped);
 
     const compPill = document.getElementById("hud-companion");
@@ -151,7 +154,33 @@
     }
   }
 
+  function renderHouseControls() {
+    const bar = document.getElementById("house-controls");
+    if (!bar) return;
+    const dlgOpen = !document.getElementById("dialogue-box").hidden;
+    if (!activeHouseInfo || dlgOpen) {
+      bar.hidden = true;
+      return;
+    }
+    bar.hidden = false;
+    const doorBtn = document.getElementById("btn-toggle-door");
+    const winBtn = document.getElementById("btn-toggle-window");
+    const doorLbl = document.getElementById("door-btn-label");
+    const winLbl = document.getElementById("win-btn-label");
+
+    doorBtn.classList.toggle("is-open", activeHouseInfo.doorOpen);
+    winBtn.classList.toggle("is-open", activeHouseInfo.winOpen);
+
+    doorLbl.textContent = activeHouseInfo.doorOpen
+      ? (state.lang === "bn" ? "🚪 দরজা বন্ধ করো" : "🚪 Close Door")
+      : (state.lang === "bn" ? "🚪 দরজা খুলো" : "🚪 Open Door");
+    winLbl.textContent = activeHouseInfo.winOpen
+      ? (state.lang === "bn" ? "🪟 জানালা বন্ধ করো" : "🪟 Close Windows")
+      : (state.lang === "bn" ? "🪟 জানালা খুলো" : "🪟 Open Windows");
+  }
+
   function renderPrompt() {
+    renderHouseControls();
     const pill = document.getElementById("interact-pill");
     const label = document.getElementById("interact-label");
     if (!activePrompt || !document.getElementById("dialogue-box").hidden) {
@@ -635,6 +664,13 @@
     document.getElementById("interact-pill").addEventListener("click", () => handleInteract(activePrompt));
     document.getElementById("btn-close-dialogue").addEventListener("click", closeDialogue);
 
+    document.getElementById("btn-toggle-door").addEventListener("click", () => {
+      if (window.MayaWorld.toggleHouseDoor) window.MayaWorld.toggleHouseDoor();
+    });
+    document.getElementById("btn-toggle-window").addEventListener("click", () => {
+      if (window.MayaWorld.toggleHouseWindow) window.MayaWorld.toggleHouseWindow();
+    });
+
     document.getElementById("btn-cycle").addEventListener("click", () => {
       if (window.MayaWorld.toggleCycle) {
         window.MayaWorld.toggleCycle();
@@ -739,6 +775,11 @@
       },
       onInteract(prompt) {
         handleInteract(prompt);
+      },
+      onHouseNearby(info) {
+        activeHouseInfo = info;
+        renderHud();
+        renderHouseControls();
       },
       onCycleChange(riding) {
         updateCycleButton(riding);
